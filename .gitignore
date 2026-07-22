@@ -33,6 +33,12 @@ migrate_working_dir/
 /build/
 /coverage/
 
+# Environment variables
+.env
+
+# Claude Code local session config
+.claude/
+
 # Symbolication related
 app.*.symbols
 
