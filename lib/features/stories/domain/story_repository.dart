@@ -13,4 +13,6 @@ abstract interface class StoryRepository {
     required String ageRange,
     required int lengthMinutes,
   });
+
+  Future<Result<List<Story>>> getMyStories();
 }

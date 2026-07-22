@@ -47,4 +47,28 @@ class StoryRepositoryImpl implements StoryRepository {
       return const Err(UnknownFailure());
     }
   }
+
+  @override
+  Future<Result<List<Story>>> getMyStories() async {
+    try {
+      final userId = _client.auth.currentUser?.id;
+      if (userId == null) return const Ok(<Story>[]);
+
+      final rows = await _client
+          .from('stories')
+          .select()
+          .eq('user_id', userId)
+          .order('created_at', ascending: false);
+
+      final stories = (rows as List<dynamic>)
+          .map((row) => Story.fromJson(row as Map<String, dynamic>))
+          .toList();
+
+      return Ok(stories);
+    } on PostgrestException catch (error) {
+      return Err(ServerFailure(error.message));
+    } catch (_) {
+      return const Err(UnknownFailure());
+    }
+  }
 }

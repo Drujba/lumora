@@ -5,6 +5,7 @@ import '../../../core/constants/app_spacing.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../auth/application/auth_providers.dart';
 import 'widgets/create_story_card.dart';
+import 'widgets/your_stories_section.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -31,6 +32,8 @@ class HomeScreen extends ConsumerWidget {
               Text(displayName, style: textTheme.headlineLarge),
               const SizedBox(height: AppSpacing.xl),
               const CreateStoryCard(),
+              const SizedBox(height: AppSpacing.xl),
+              const YourStoriesSection(),
             ],
           ),
         ),

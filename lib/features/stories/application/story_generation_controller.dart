@@ -54,6 +54,7 @@ class StoryGenerationController extends AsyncNotifier<Story?> {
           ok: (story) => AsyncData(story),
           err: (failure) => AsyncError<Story?>(failure, StackTrace.current),
         );
+        if (saved.isOk) ref.invalidate(myStoriesProvider);
     }
   }
 }
