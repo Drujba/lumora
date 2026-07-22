@@ -1,19 +1,101 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../app/router/route_paths.dart';
+import '../../../core/constants/app_durations.dart';
+import '../../../core/constants/app_spacing.dart';
 import '../../../core/widgets/gradient_background.dart';
+import '../../../core/widgets/page_indicator.dart';
+import '../../../core/widgets/primary_button.dart';
+import '../application/onboarding_providers.dart';
+import 'onboarding_slide.dart';
+import 'widgets/onboarding_slide_view.dart';
 
-/// Temporary routing target — replaced when the onboarding feature is built.
-class OnboardingScreen extends StatelessWidget {
+class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
+
+  @override
+  ConsumerState<OnboardingScreen> createState() => _OnboardingScreenState();
+}
+
+class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
+  final _pageController = PageController();
+  int _currentPage = 0;
+
+  bool get _isLastPage => _currentPage == onboardingSlides.length - 1;
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _complete() async {
+    await ref.read(onboardingRepositoryProvider).completeOnboarding();
+    if (mounted) context.go(RoutePaths.auth);
+  }
+
+  void _next() {
+    if (_isLastPage) {
+      _complete();
+    } else {
+      _pageController.nextPage(
+        duration: AppDurations.medium,
+        curve: Curves.easeOutCubic,
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: GradientBackground(
-        child: Center(
-          child: Text(
-            'Onboarding',
-            style: Theme.of(context).textTheme.headlineMedium,
+        child: SafeArea(
+          child: Column(
+            children: [
+              Align(
+                alignment: Alignment.topRight,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.md,
+                    vertical: AppSpacing.xs,
+                  ),
+                  child: Visibility(
+                    visible: !_isLastPage,
+                    maintainSize: true,
+                    maintainAnimation: true,
+                    maintainState: true,
+                    child: TextButton(
+                      onPressed: _complete,
+                      child: const Text('Skip'),
+                    ),
+                  ),
+                ),
+              ),
+              Expanded(
+                child: PageView.builder(
+                  controller: _pageController,
+                  itemCount: onboardingSlides.length,
+                  onPageChanged: (index) =>
+                      setState(() => _currentPage = index),
+                  itemBuilder: (context, index) {
+                    return OnboardingSlideView(slide: onboardingSlides[index]);
+                  },
+                ),
+              ),
+              PageIndicator(
+                pageCount: onboardingSlides.length,
+                currentPage: _currentPage,
+              ),
+              Padding(
+                padding: const EdgeInsets.all(AppSpacing.lg),
+                child: PrimaryButton(
+                  label: _isLastPage ? 'Get Started' : 'Next',
+                  onPressed: _next,
+                ),
+              ),
+            ],
           ),
         ),
       ),

@@ -3,10 +3,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app/app.dart';
 import 'core/config/supabase_config.dart';
 import 'core/services/crash_reporting_service.dart';
+import 'core/services/shared_preferences_provider.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -14,8 +16,13 @@ Future<void> main() async {
   await dotenv.load(fileName: '.env');
   await _initializeFirebase();
   await SupabaseConfig.initialize();
+  final sharedPreferences = await SharedPreferences.getInstance();
 
-  final container = ProviderContainer();
+  final container = ProviderContainer(
+    overrides: [
+      sharedPreferencesProvider.overrideWithValue(sharedPreferences),
+    ],
+  );
   final crashReporting = container.read(crashReportingServiceProvider);
 
   FlutterError.onError = crashReporting.recordFlutterError;
