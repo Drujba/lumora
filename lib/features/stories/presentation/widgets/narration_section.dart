@@ -1,0 +1,99 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../app/router/route_paths.dart';
+import '../../../../core/constants/app_spacing.dart';
+import '../../../../core/network/failure.dart';
+import '../../../../core/utils/context_extensions.dart';
+import '../../../../core/widgets/primary_button.dart';
+import '../../../../core/widgets/selectable_chip_group.dart';
+import '../../../player/presentation/player_args.dart';
+import '../../application/audio_generation_controller.dart';
+import '../../domain/story.dart';
+import '../../domain/story_audio.dart';
+import '../voice_options.dart';
+
+/// Shows a "Generate Narration" voice picker if no audio exists yet for
+/// this story, or a "Play" button if it does.
+class NarrationSection extends ConsumerStatefulWidget {
+  const NarrationSection({
+    super.key,
+    required this.story,
+    required this.existingAudio,
+  });
+
+  final Story story;
+  final StoryAudio? existingAudio;
+
+  @override
+  ConsumerState<NarrationSection> createState() => _NarrationSectionState();
+}
+
+class _NarrationSectionState extends ConsumerState<NarrationSection> {
+  String _voiceId = voiceOptions.first.id;
+
+  void _generate() {
+    final selected = voiceOptions.firstWhere((voice) => voice.id == _voiceId);
+    ref
+        .read(audioGenerationControllerProvider.notifier)
+        .generate(
+          story: widget.story,
+          voiceId: selected.elevenLabsVoiceId,
+          voiceName: selected.id,
+        );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    ref.listen(audioGenerationControllerProvider, (previous, next) {
+      next.whenOrNull(
+        data: (audio) {
+          if (audio != null && context.mounted) {
+            context.push(
+              RoutePaths.player,
+              extra: PlayerArgs(story: widget.story, audio: audio),
+            );
+          }
+        },
+        error: (error, _) {
+          if (error is Failure && context.mounted) {
+            context.showSnackBar(error.message);
+          }
+        },
+      );
+    });
+
+    final existingAudio = widget.existingAudio;
+    if (existingAudio != null) {
+      return PrimaryButton(
+        label: 'Play',
+        onPressed: () => context.push(
+          RoutePaths.player,
+          extra: PlayerArgs(story: widget.story, audio: existingAudio),
+        ),
+      );
+    }
+
+    final isLoading = ref.watch(audioGenerationControllerProvider).isLoading;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SelectableChipGroup<String>(
+          label: 'Voice',
+          options: voiceOptions.map((voice) => voice.id).toList(),
+          selected: _voiceId,
+          labelBuilder: (value) => value,
+          onSelected: (value) => setState(() => _voiceId = value),
+        ),
+        const SizedBox(height: AppSpacing.md),
+        PrimaryButton(
+          label: 'Generate Narration',
+          isLoading: isLoading,
+          onPressed: _generate,
+        ),
+      ],
+    );
+  }
+}

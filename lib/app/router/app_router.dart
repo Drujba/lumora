@@ -5,6 +5,8 @@ import '../../features/auth/presentation/auth_screen.dart';
 import '../../features/favorites/presentation/favorites_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
+import '../../features/player/presentation/player_args.dart';
+import '../../features/player/presentation/player_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
 import '../../features/splash/presentation/splash_screen.dart';
 import '../../features/stories/domain/story.dart';
@@ -37,6 +39,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: RoutePaths.storyPreview,
         builder: (context, state) =>
             StoryPreviewScreen(story: state.extra! as Story),
+      ),
+      GoRoute(
+        path: RoutePaths.player,
+        builder: (context, state) =>
+            PlayerScreen(args: state.extra! as PlayerArgs),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
