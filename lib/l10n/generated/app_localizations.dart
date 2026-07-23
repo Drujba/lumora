@@ -1,0 +1,608 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_ru.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'generated/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations? of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations);
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('ru'),
+  ];
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// No description provided for @onboardingNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get onboardingNext;
+
+  /// No description provided for @onboardingGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Started'**
+  String get onboardingGetStarted;
+
+  /// No description provided for @onboardingSlide1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Drift into better sleep'**
+  String get onboardingSlide1Title;
+
+  /// No description provided for @onboardingSlide1Description.
+  ///
+  /// In en, this message translates to:
+  /// **'AI-crafted bedtime stories, written fresh for you every night.'**
+  String get onboardingSlide1Description;
+
+  /// No description provided for @onboardingSlide2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your story'**
+  String get onboardingSlide2Title;
+
+  /// No description provided for @onboardingSlide2Description.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a mood, a theme, a narrator — Lumora writes it just for you.'**
+  String get onboardingSlide2Description;
+
+  /// No description provided for @onboardingSlide3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Fall asleep to a soothing voice'**
+  String get onboardingSlide3Title;
+
+  /// No description provided for @onboardingSlide3Description.
+  ///
+  /// In en, this message translates to:
+  /// **'Natural narration paired with calming soundscapes.'**
+  String get onboardingSlide3Description;
+
+  /// No description provided for @onboardingSlide4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Track your rest'**
+  String get onboardingSlide4Title;
+
+  /// No description provided for @onboardingSlide4Description.
+  ///
+  /// In en, this message translates to:
+  /// **'Revisit your sleep history and favorite stories anytime.'**
+  String get onboardingSlide4Description;
+
+  /// No description provided for @authCreateAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get authCreateAccountTitle;
+
+  /// No description provided for @authWelcomeBackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get authWelcomeBackTitle;
+
+  /// No description provided for @authCreateAccountSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start drifting off to stories made for you.'**
+  String get authCreateAccountSubtitle;
+
+  /// No description provided for @authWelcomeBackSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to pick up where you left off.'**
+  String get authWelcomeBackSubtitle;
+
+  /// No description provided for @emailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get emailLabel;
+
+  /// No description provided for @passwordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get passwordLabel;
+
+  /// No description provided for @emailValidationError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address'**
+  String get emailValidationError;
+
+  /// No description provided for @passwordValidationError.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 6 characters'**
+  String get passwordValidationError;
+
+  /// No description provided for @signUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Up'**
+  String get signUp;
+
+  /// No description provided for @signIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get signIn;
+
+  /// No description provided for @authToggleToSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Sign In'**
+  String get authToggleToSignIn;
+
+  /// No description provided for @authToggleToSignUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t have an account? Sign Up'**
+  String get authToggleToSignUp;
+
+  /// No description provided for @or.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get or;
+
+  /// No description provided for @continueAsGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue as Guest'**
+  String get continueAsGuest;
+
+  /// No description provided for @greetingMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get greetingMorning;
+
+  /// No description provided for @greetingAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get greetingAfternoon;
+
+  /// No description provided for @greetingEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get greetingEvening;
+
+  /// No description provided for @sleepWellTonight.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep well tonight'**
+  String get sleepWellTonight;
+
+  /// No description provided for @createStoryCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new story'**
+  String get createStoryCardTitle;
+
+  /// No description provided for @createStoryCardSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a mood, a theme, a narrator — Lumora will write it just for you.'**
+  String get createStoryCardSubtitle;
+
+  /// No description provided for @yourStories.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Stories'**
+  String get yourStories;
+
+  /// No description provided for @noStoriesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No stories yet — create your first one above.'**
+  String get noStoriesYet;
+
+  /// No description provided for @couldNotLoadStories.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your stories.'**
+  String get couldNotLoadStories;
+
+  /// No description provided for @navHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// No description provided for @favorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get favorites;
+
+  /// No description provided for @noFavoritesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No favorites yet — tap the heart on a story to save it here.'**
+  String get noFavoritesYet;
+
+  /// No description provided for @couldNotLoadFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load favorites.'**
+  String get couldNotLoadFavorites;
+
+  /// No description provided for @createAStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a Story'**
+  String get createAStory;
+
+  /// No description provided for @moodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood'**
+  String get moodLabel;
+
+  /// No description provided for @themeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get themeLabel;
+
+  /// No description provided for @narratorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Narrator'**
+  String get narratorLabel;
+
+  /// No description provided for @ageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Age'**
+  String get ageLabel;
+
+  /// No description provided for @lengthLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get lengthLabel;
+
+  /// No description provided for @generateStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate Story'**
+  String get generateStory;
+
+  /// No description provided for @minutesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String minutesShort(int minutes);
+
+  /// No description provided for @moodCalm.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm'**
+  String get moodCalm;
+
+  /// No description provided for @moodAdventurous.
+  ///
+  /// In en, this message translates to:
+  /// **'Adventurous'**
+  String get moodAdventurous;
+
+  /// No description provided for @moodWhimsical.
+  ///
+  /// In en, this message translates to:
+  /// **'Whimsical'**
+  String get moodWhimsical;
+
+  /// No description provided for @moodUplifting.
+  ///
+  /// In en, this message translates to:
+  /// **'Uplifting'**
+  String get moodUplifting;
+
+  /// No description provided for @themeEnchantedForest.
+  ///
+  /// In en, this message translates to:
+  /// **'Enchanted Forest'**
+  String get themeEnchantedForest;
+
+  /// No description provided for @themeOceanVoyage.
+  ///
+  /// In en, this message translates to:
+  /// **'Ocean Voyage'**
+  String get themeOceanVoyage;
+
+  /// No description provided for @themeOuterSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Outer Space'**
+  String get themeOuterSpace;
+
+  /// No description provided for @themeCozyCottage.
+  ///
+  /// In en, this message translates to:
+  /// **'Cozy Cottage'**
+  String get themeCozyCottage;
+
+  /// No description provided for @themeMountainJourney.
+  ///
+  /// In en, this message translates to:
+  /// **'Mountain Journey'**
+  String get themeMountainJourney;
+
+  /// No description provided for @narratorGentleGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle Guide'**
+  String get narratorGentleGuide;
+
+  /// No description provided for @narratorWiseOldOwl.
+  ///
+  /// In en, this message translates to:
+  /// **'Wise Old Owl'**
+  String get narratorWiseOldOwl;
+
+  /// No description provided for @narratorYourOwnAdventure.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Own Adventure'**
+  String get narratorYourOwnAdventure;
+
+  /// No description provided for @ageToddler.
+  ///
+  /// In en, this message translates to:
+  /// **'Toddler (2-4)'**
+  String get ageToddler;
+
+  /// No description provided for @ageYoungChild.
+  ///
+  /// In en, this message translates to:
+  /// **'Young Child (5-7)'**
+  String get ageYoungChild;
+
+  /// No description provided for @ageOlderChild.
+  ///
+  /// In en, this message translates to:
+  /// **'Older Child (8-11)'**
+  String get ageOlderChild;
+
+  /// No description provided for @ageTeenAdult.
+  ///
+  /// In en, this message translates to:
+  /// **'Teen & Adult'**
+  String get ageTeenAdult;
+
+  /// No description provided for @yourStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Story'**
+  String get yourStory;
+
+  /// No description provided for @voiceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice'**
+  String get voiceLabel;
+
+  /// No description provided for @generateNarration.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate Narration'**
+  String get generateNarration;
+
+  /// No description provided for @play.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get play;
+
+  /// No description provided for @sleepTimerTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep timer'**
+  String get sleepTimerTooltip;
+
+  /// No description provided for @sleepTimerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep Timer'**
+  String get sleepTimerTitle;
+
+  /// No description provided for @sleepTimerOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get sleepTimerOff;
+
+  /// No description provided for @sleepTimerMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} minutes'**
+  String sleepTimerMinutes(int minutes);
+
+  /// No description provided for @sleepTimerRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep timer · {time}'**
+  String sleepTimerRemaining(String time);
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileTitle;
+
+  /// No description provided for @profileGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest'**
+  String get profileGuest;
+
+  /// No description provided for @profileSignedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in'**
+  String get profileSignedIn;
+
+  /// No description provided for @signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Out'**
+  String get signOut;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsLanguageSystemDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'System Default'**
+  String get settingsLanguageSystemDefault;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'ru'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'ru':
+      return AppLocalizationsRu();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

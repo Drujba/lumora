@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/generated/app_localizations.dart';
 import '../constants/app_spacing.dart';
 import '../theme/app_colors.dart';
 
@@ -34,7 +35,10 @@ class ErrorView extends StatelessWidget {
             ),
             if (onRetry != null) ...[
               const SizedBox(height: AppSpacing.lg),
-              TextButton(onPressed: onRetry, child: const Text('Try again')),
+              TextButton(
+                onPressed: onRetry,
+                child: Text(AppLocalizations.of(context)!.tryAgain),
+              ),
             ],
           ],
         ),

@@ -59,7 +59,8 @@ class AudioGenerationController extends AsyncNotifier<StoryAudio?> {
 
             state = saved.when(
               ok: (audio) => AsyncData(audio),
-              err: (failure) => AsyncError<StoryAudio?>(failure, StackTrace.current),
+              err: (failure) =>
+                  AsyncError<StoryAudio?>(failure, StackTrace.current),
             );
             if (saved.isOk) ref.invalidate(storyAudioProvider(story.id));
         }

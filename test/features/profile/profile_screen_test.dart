@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import 'package:lumora/features/auth/application/auth_providers.dart';
 import 'package:lumora/features/profile/presentation/profile_screen.dart';
+import 'package:lumora/l10n/generated/app_localizations.dart';
 
 import '../auth/fake_auth_repository.dart';
 
@@ -20,7 +21,11 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [authRepositoryProvider.overrideWithValue(fakeRepository)],
-        child: const MaterialApp(home: ProfileScreen()),
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const ProfileScreen(),
+        ),
       ),
     );
     await tester.pump();

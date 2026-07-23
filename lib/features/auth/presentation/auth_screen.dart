@@ -9,6 +9,7 @@ import '../../../core/utils/context_extensions.dart';
 import '../../../core/utils/string_extensions.dart';
 import '../../../core/widgets/gradient_background.dart';
 import '../../../core/widgets/primary_button.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import '../application/auth_controller.dart';
 import '../application/auth_providers.dart';
 
@@ -62,6 +63,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
     });
 
     final isLoading = ref.watch(authControllerProvider).isLoading;
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       body: GradientBackground(
@@ -75,15 +77,17 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                 children: [
                   const SizedBox(height: AppSpacing.xxl),
                   Text(
-                    _isSignUp ? 'Create your account' : 'Welcome back',
+                    _isSignUp
+                        ? l10n.authCreateAccountTitle
+                        : l10n.authWelcomeBackTitle,
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.headlineLarge,
                   ),
                   const SizedBox(height: AppSpacing.xs),
                   Text(
                     _isSignUp
-                        ? 'Start drifting off to stories made for you.'
-                        : 'Sign in to pick up where you left off.',
+                        ? l10n.authCreateAccountSubtitle
+                        : l10n.authWelcomeBackSubtitle,
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
@@ -93,10 +97,9 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                     keyboardType: TextInputType.emailAddress,
                     autocorrect: false,
                     style: Theme.of(context).textTheme.bodyLarge,
-                    decoration: const InputDecoration(labelText: 'Email'),
-                    validator: (value) =>
-                        (value == null || !value.isValidEmail)
-                        ? 'Enter a valid email address'
+                    decoration: InputDecoration(labelText: l10n.emailLabel),
+                    validator: (value) => (value == null || !value.isValidEmail)
+                        ? l10n.emailValidationError
                         : null,
                   ),
                   const SizedBox(height: AppSpacing.md),
@@ -104,14 +107,14 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                     controller: _passwordController,
                     obscureText: true,
                     style: Theme.of(context).textTheme.bodyLarge,
-                    decoration: const InputDecoration(labelText: 'Password'),
+                    decoration: InputDecoration(labelText: l10n.passwordLabel),
                     validator: (value) => (value == null || value.length < 6)
-                        ? 'Password must be at least 6 characters'
+                        ? l10n.passwordValidationError
                         : null,
                   ),
                   const SizedBox(height: AppSpacing.xl),
                   PrimaryButton(
-                    label: _isSignUp ? 'Sign Up' : 'Sign In',
+                    label: _isSignUp ? l10n.signUp : l10n.signIn,
                     isLoading: isLoading,
                     onPressed: _submit,
                   ),
@@ -122,8 +125,8 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                         : () => setState(() => _isSignUp = !_isSignUp),
                     child: Text(
                       _isSignUp
-                          ? 'Already have an account? Sign In'
-                          : "Don't have an account? Sign Up",
+                          ? l10n.authToggleToSignIn
+                          : l10n.authToggleToSignUp,
                     ),
                   ),
                   const SizedBox(height: AppSpacing.lg),
@@ -135,7 +138,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                           horizontal: AppSpacing.sm,
                         ),
                         child: Text(
-                          'or',
+                          l10n.or,
                           style: Theme.of(context).textTheme.bodySmall,
                         ),
                       ),
@@ -149,7 +152,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                         : () => ref
                               .read(authControllerProvider.notifier)
                               .signInAnonymously(),
-                    child: const Text('Continue as Guest'),
+                    child: Text(l10n.continueAsGuest),
                   ),
                 ],
               ),

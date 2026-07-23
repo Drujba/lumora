@@ -5,6 +5,7 @@ import '../../../../app/router/route_paths.dart';
 import '../../../../core/constants/app_radius.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 
 class CreateStoryCard extends StatelessWidget {
   const CreateStoryCard({super.key});
@@ -12,6 +13,7 @@ class CreateStoryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final l10n = AppLocalizations.of(context)!;
 
     return Material(
       color: AppColors.surface,
@@ -47,12 +49,9 @@ class CreateStoryCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: AppSpacing.md),
-              Text('Create a new story', style: textTheme.titleLarge),
+              Text(l10n.createStoryCardTitle, style: textTheme.titleLarge),
               const SizedBox(height: AppSpacing.xxs),
-              Text(
-                'Pick a mood, a theme, a narrator — Lumora will write it just for you.',
-                style: textTheme.bodyMedium,
-              ),
+              Text(l10n.createStoryCardSubtitle, style: textTheme.bodyMedium),
             ],
           ),
         ),

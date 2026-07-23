@@ -37,7 +37,11 @@ class OnboardingSlideView extends StatelessWidget {
             child: Icon(slide.icon, size: 56, color: Colors.white),
           ),
           const SizedBox(height: AppSpacing.xxl),
-          Text(slide.title, textAlign: TextAlign.center, style: textTheme.headlineLarge),
+          Text(
+            slide.title,
+            textAlign: TextAlign.center,
+            style: textTheme.headlineLarge,
+          ),
           const SizedBox(height: AppSpacing.md),
           Text(
             slide.description,

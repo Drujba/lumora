@@ -9,6 +9,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/context_extensions.dart';
 import '../../../core/widgets/primary_button.dart';
 import '../../../core/widgets/selectable_chip_group.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import '../application/story_generation_controller.dart';
 import '../domain/story_generation_request.dart';
 import 'story_options.dart';
@@ -38,6 +39,7 @@ class _GenerateStoryScreenState extends ConsumerState<GenerateStoryScreen> {
             narrator: _narrator,
             ageRange: _ageRange,
             lengthMinutes: _lengthMinutes,
+            languageCode: Localizations.localeOf(context).languageCode,
           ),
         );
   }
@@ -60,10 +62,11 @@ class _GenerateStoryScreenState extends ConsumerState<GenerateStoryScreen> {
     });
 
     final isLoading = ref.watch(storyGenerationControllerProvider).isLoading;
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       backgroundColor: AppColors.backgroundPrimary,
-      appBar: AppBar(title: const Text('Create a Story')),
+      appBar: AppBar(title: Text(l10n.createAStory)),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(AppSpacing.lg),
@@ -71,47 +74,47 @@ class _GenerateStoryScreenState extends ConsumerState<GenerateStoryScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               SelectableChipGroup<String>(
-                label: 'Mood',
+                label: l10n.moodLabel,
                 options: storyMoods,
                 selected: _mood,
-                labelBuilder: (value) => value,
+                labelBuilder: (value) => moodLabel(l10n, value),
                 onSelected: (value) => setState(() => _mood = value),
               ),
               const SizedBox(height: AppSpacing.lg),
               SelectableChipGroup<String>(
-                label: 'Theme',
+                label: l10n.themeLabel,
                 options: storyThemes,
                 selected: _theme,
-                labelBuilder: (value) => value,
+                labelBuilder: (value) => themeLabel(l10n, value),
                 onSelected: (value) => setState(() => _theme = value),
               ),
               const SizedBox(height: AppSpacing.lg),
               SelectableChipGroup<String>(
-                label: 'Narrator',
+                label: l10n.narratorLabel,
                 options: storyNarrators,
                 selected: _narrator,
-                labelBuilder: (value) => value,
+                labelBuilder: (value) => narratorLabel(l10n, value),
                 onSelected: (value) => setState(() => _narrator = value),
               ),
               const SizedBox(height: AppSpacing.lg),
               SelectableChipGroup<String>(
-                label: 'Age',
+                label: l10n.ageLabel,
                 options: storyAgeRanges,
                 selected: _ageRange,
-                labelBuilder: (value) => value,
+                labelBuilder: (value) => ageRangeLabel(l10n, value),
                 onSelected: (value) => setState(() => _ageRange = value),
               ),
               const SizedBox(height: AppSpacing.lg),
               SelectableChipGroup<int>(
-                label: 'Length',
+                label: l10n.lengthLabel,
                 options: storyLengths,
                 selected: _lengthMinutes,
-                labelBuilder: (value) => '$value min',
+                labelBuilder: (value) => l10n.minutesShort(value),
                 onSelected: (value) => setState(() => _lengthMinutes = value),
               ),
               const SizedBox(height: AppSpacing.xl),
               PrimaryButton(
-                label: 'Generate Story',
+                label: l10n.generateStory,
                 isLoading: isLoading,
                 onPressed: _generate,
               ),

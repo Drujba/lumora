@@ -8,6 +8,7 @@ import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/player/presentation/player_args.dart';
 import '../../features/player/presentation/player_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
+import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/splash/presentation/splash_screen.dart';
 import '../../features/stories/domain/story.dart';
 import '../../features/stories/presentation/generate_story_screen.dart';
@@ -44,6 +45,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: RoutePaths.player,
         builder: (context, state) =>
             PlayerScreen(args: state.extra! as PlayerArgs),
+      ),
+      GoRoute(
+        path: RoutePaths.settings,
+        builder: (context, state) => const SettingsScreen(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>

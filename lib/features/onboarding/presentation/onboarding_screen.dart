@@ -8,6 +8,7 @@ import '../../../core/constants/app_spacing.dart';
 import '../../../core/widgets/gradient_background.dart';
 import '../../../core/widgets/page_indicator.dart';
 import '../../../core/widgets/primary_button.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import '../application/onboarding_providers.dart';
 import 'onboarding_slide.dart';
 import 'widgets/onboarding_slide_view.dart';
@@ -22,8 +23,9 @@ class OnboardingScreen extends ConsumerStatefulWidget {
 class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   final _pageController = PageController();
   int _currentPage = 0;
+  List<OnboardingSlide> _slides = const [];
 
-  bool get _isLastPage => _currentPage == onboardingSlides.length - 1;
+  bool get _isLastPage => _currentPage == _slides.length - 1;
 
   @override
   void dispose() {
@@ -49,6 +51,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    _slides = onboardingSlides(l10n);
+
     return Scaffold(
       body: GradientBackground(
         child: SafeArea(
@@ -68,7 +73,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     maintainState: true,
                     child: TextButton(
                       onPressed: _complete,
-                      child: const Text('Skip'),
+                      child: Text(l10n.onboardingSkip),
                     ),
                   ),
                 ),
@@ -76,22 +81,24 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               Expanded(
                 child: PageView.builder(
                   controller: _pageController,
-                  itemCount: onboardingSlides.length,
+                  itemCount: _slides.length,
                   onPageChanged: (index) =>
                       setState(() => _currentPage = index),
                   itemBuilder: (context, index) {
-                    return OnboardingSlideView(slide: onboardingSlides[index]);
+                    return OnboardingSlideView(slide: _slides[index]);
                   },
                 ),
               ),
               PageIndicator(
-                pageCount: onboardingSlides.length,
+                pageCount: _slides.length,
                 currentPage: _currentPage,
               ),
               Padding(
                 padding: const EdgeInsets.all(AppSpacing.lg),
                 child: PrimaryButton(
-                  label: _isLastPage ? 'Get Started' : 'Next',
+                  label: _isLastPage
+                      ? l10n.onboardingGetStarted
+                      : l10n.onboardingNext,
                   onPressed: _next,
                 ),
               ),

@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import 'package:lumora/features/auth/application/auth_providers.dart';
 import 'package:lumora/features/home/presentation/home_screen.dart';
+import 'package:lumora/l10n/generated/app_localizations.dart';
 
 import '../auth/fake_auth_repository.dart';
 
@@ -21,7 +22,11 @@ void main() {
         overrides: [
           authRepositoryProvider.overrideWithValue(FakeAuthRepository()),
         ],
-        child: const MaterialApp(home: HomeScreen()),
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const HomeScreen(),
+        ),
       ),
     );
     await tester.pump();

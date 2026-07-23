@@ -46,17 +46,20 @@ void main() {
     }
   });
 
-  test('returns a failure when ElevenLabs responds with an error status', () async {
-    dotenv.loadFromString(envString: 'ELEVENLABS_API_KEY=test-key');
+  test(
+    'returns a failure when ElevenLabs responds with an error status',
+    () async {
+      dotenv.loadFromString(envString: 'ELEVENLABS_API_KEY=test-key');
 
-    final mockClient = MockClient((_) async => http.Response.bytes([], 401));
-    final service = ElevenLabsAudioGeneratorService(mockClient);
+      final mockClient = MockClient((_) async => http.Response.bytes([], 401));
+      final service = ElevenLabsAudioGeneratorService(mockClient);
 
-    final result = await service.generateNarration(
-      text: 'Once upon a time...',
-      voiceId: 'voice-1',
-    );
+      final result = await service.generateNarration(
+        text: 'Once upon a time...',
+        voiceId: 'voice-1',
+      );
 
-    expect(result, isA<Err<dynamic>>());
-  });
+      expect(result, isA<Err<dynamic>>());
+    },
+  );
 }

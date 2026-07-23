@@ -9,6 +9,7 @@ import '../../../core/network/result.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_indicator.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import '../../stories/application/story_providers.dart';
 import '../application/sleep_timer_controller.dart';
 import 'player_args.dart';
@@ -86,10 +87,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
 
   @override
   Widget build(BuildContext context) {
-    ref.listen<SleepTimerState>(sleepTimerControllerProvider, (
-      previous,
-      next,
-    ) {
+    ref.listen<SleepTimerState>(sleepTimerControllerProvider, (previous, next) {
       if (previous != null && next.expiredToken != previous.expiredToken) {
         unawaited(_fadeOutOnTimerExpiry());
       }
@@ -97,6 +95,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
     final sleepTimerRemaining = ref.watch(
       sleepTimerControllerProvider.select((state) => state.remaining),
     );
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       backgroundColor: AppColors.backgroundPrimary,
@@ -108,7 +107,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
         ),
         actions: [
           IconButton(
-            tooltip: 'Sleep timer',
+            tooltip: l10n.sleepTimerTooltip,
             icon: Icon(
               sleepTimerRemaining != null
                   ? Icons.bedtime_rounded
@@ -130,6 +129,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
                   player: _player,
                   voice: widget.args.audio.voice,
                   sleepTimerRemaining: sleepTimerRemaining,
+                  l10n: l10n,
                 ),
         ),
       ),
@@ -142,11 +142,13 @@ class _PlayerControls extends StatelessWidget {
     required this.player,
     required this.voice,
     required this.sleepTimerRemaining,
+    required this.l10n,
   });
 
   final AudioPlayer player;
   final String voice;
   final Duration? sleepTimerRemaining;
+  final AppLocalizations l10n;
 
   @override
   Widget build(BuildContext context) {
@@ -183,9 +185,10 @@ class _PlayerControls extends StatelessWidget {
               stream: player.positionStream,
               builder: (context, positionSnapshot) {
                 final rawPosition = positionSnapshot.data ?? Duration.zero;
-                final positionMs = rawPosition.inMilliseconds
-                    .toDouble()
-                    .clamp(0.0, durationMs);
+                final positionMs = rawPosition.inMilliseconds.toDouble().clamp(
+                  0.0,
+                  durationMs,
+                );
 
                 return Column(
                   children: [
@@ -219,7 +222,10 @@ class _PlayerControls extends StatelessWidget {
                             ),
                             style: textTheme.bodySmall,
                           ),
-                          Text(_formatDuration(duration), style: textTheme.bodySmall),
+                          Text(
+                            _formatDuration(duration),
+                            style: textTheme.bodySmall,
+                          ),
                         ],
                       ),
                     ),
@@ -249,7 +255,7 @@ class _PlayerControls extends StatelessWidget {
         if (sleepTimerRemaining != null) ...[
           const SizedBox(height: AppSpacing.md),
           Text(
-            'Sleep timer · ${_formatRemaining(sleepTimerRemaining!)}',
+            l10n.sleepTimerRemaining(_formatRemaining(sleepTimerRemaining!)),
             style: textTheme.bodySmall?.copyWith(color: AppColors.textMuted),
           ),
         ],

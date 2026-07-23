@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 import '../../application/sleep_timer_controller.dart';
 import '../../domain/sleep_timer_option.dart';
 
@@ -16,7 +17,9 @@ class SleepTimerSheet extends ConsumerWidget {
       context: context,
       backgroundColor: AppColors.surface,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(AppSpacing.lg)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppSpacing.lg),
+        ),
       ),
       builder: (_) => const SleepTimerSheet(),
     );
@@ -27,6 +30,7 @@ class SleepTimerSheet extends ConsumerWidget {
     final selected = ref.watch(
       sleepTimerControllerProvider.select((state) => state.option),
     );
+    final l10n = AppLocalizations.of(context)!;
 
     return SafeArea(
       child: RadioGroup<SleepTimerOption>(
@@ -48,13 +52,13 @@ class SleepTimerSheet extends ConsumerWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
               child: Text(
-                'Sleep Timer',
+                l10n.sleepTimerTitle,
                 style: Theme.of(context).textTheme.titleMedium,
               ),
             ),
             for (final option in SleepTimerOption.values)
               RadioListTile<SleepTimerOption>(
-                title: Text(option.label),
+                title: Text(option.label(l10n)),
                 value: option,
                 activeColor: AppColors.accentPrimary,
               ),

@@ -19,9 +19,7 @@ Future<void> main() async {
   final sharedPreferences = await SharedPreferences.getInstance();
 
   final container = ProviderContainer(
-    overrides: [
-      sharedPreferencesProvider.overrideWithValue(sharedPreferences),
-    ],
+    overrides: [sharedPreferencesProvider.overrideWithValue(sharedPreferences)],
   );
   final crashReporting = container.read(crashReportingServiceProvider);
 

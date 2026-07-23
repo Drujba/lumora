@@ -28,7 +28,9 @@ class PageIndicator extends StatelessWidget {
           width: isActive ? 24 : 8,
           height: 8,
           decoration: BoxDecoration(
-            color: isActive ? AppColors.accentPrimary : AppColors.surfaceElevated,
+            color: isActive
+                ? AppColors.accentPrimary
+                : AppColors.surfaceElevated,
             borderRadius: BorderRadius.circular(AppRadius.pill),
           ),
         );

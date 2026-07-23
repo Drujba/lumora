@@ -9,6 +9,7 @@ abstract class StoryAudio with _$StoryAudio {
     required String id,
     @JsonKey(name: 'story_id') required String storyId,
     required String voice,
+
     /// Storage object path (e.g. "{userId}/{storyId}.mp3"), not a playable
     /// URL — the bucket is private, so a fresh signed URL is generated on
     /// demand right before playback.

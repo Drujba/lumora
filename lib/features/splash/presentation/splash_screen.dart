@@ -26,7 +26,7 @@ class SplashScreen extends ConsumerWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-                  const Icon(
+              const Icon(
                     Icons.nights_stay_rounded,
                     size: 64,
                     color: AppColors.accentGlow,

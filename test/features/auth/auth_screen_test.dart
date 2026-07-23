@@ -7,6 +7,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:lumora/core/theme/app_theme.dart';
 import 'package:lumora/features/auth/application/auth_providers.dart';
 import 'package:lumora/features/auth/presentation/auth_screen.dart';
+import 'package:lumora/l10n/generated/app_localizations.dart';
 
 import 'fake_auth_repository.dart';
 
@@ -35,7 +36,12 @@ void main() {
 
     return ProviderScope(
       overrides: [authRepositoryProvider.overrideWithValue(fakeRepository)],
-      child: MaterialApp.router(theme: AppTheme.dark, routerConfig: router),
+      child: MaterialApp.router(
+        theme: AppTheme.dark,
+        routerConfig: router,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+      ),
     );
   }
 
@@ -64,7 +70,10 @@ void main() {
 
     await tester.pumpWidget(buildSubject());
 
-    await tester.enterText(find.byType(TextFormField).first, 'user@example.com');
+    await tester.enterText(
+      find.byType(TextFormField).first,
+      'user@example.com',
+    );
     await tester.enterText(find.byType(TextFormField).last, 'password123');
     await tester.tap(find.text('Sign In'));
     await tester.pumpAndSettle();

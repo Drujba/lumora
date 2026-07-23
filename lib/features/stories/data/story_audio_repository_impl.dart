@@ -19,11 +19,7 @@ class StoryAudioRepositoryImpl implements StoryAudioRepository {
     try {
       final row = await _client
           .from('story_audio')
-          .insert({
-            'story_id': storyId,
-            'voice': voice,
-            'audio_url': audioPath,
-          })
+          .insert({'story_id': storyId, 'voice': voice, 'audio_url': audioPath})
           .select()
           .single();
 

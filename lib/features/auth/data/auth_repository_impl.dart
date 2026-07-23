@@ -71,6 +71,10 @@ class AuthRepositoryImpl implements AuthRepository {
 
   AppUser? _toAppUser(User? user) {
     if (user == null) return null;
-    return AppUser(id: user.id, email: user.email, isAnonymous: user.isAnonymous);
+    return AppUser(
+      id: user.id,
+      email: user.email,
+      isAnonymous: user.isAnonymous,
+    );
   }
 }

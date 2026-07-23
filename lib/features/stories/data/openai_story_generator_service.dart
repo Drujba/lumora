@@ -91,6 +91,13 @@ class OpenAiStoryGeneratorService implements StoryGeneratorService {
         'Narrator style: ${request.narrator}\n'
         'Age range: ${request.ageRange}\n'
         'Target length: approximately $targetWords words '
-        '(about ${request.lengthMinutes} minutes read aloud).';
+        '(about ${request.lengthMinutes} minutes read aloud).\n'
+        'Language: write the title, summary, and story entirely in '
+        '${_languageName(request.languageCode)}.';
   }
+
+  String _languageName(String languageCode) => switch (languageCode) {
+    'ru' => 'Russian',
+    _ => 'English',
+  };
 }

@@ -13,9 +13,7 @@ void main() {
   setUp(() {
     fakeRepository = FakeFavoriteRepository();
     container = ProviderContainer(
-      overrides: [
-        favoriteRepositoryProvider.overrideWithValue(fakeRepository),
-      ],
+      overrides: [favoriteRepositoryProvider.overrideWithValue(fakeRepository)],
     );
   });
 
@@ -29,10 +27,14 @@ void main() {
   test('toggle adds then removes a favorite', () async {
     await container.read(favoritesControllerProvider.future);
 
-    await container.read(favoritesControllerProvider.notifier).toggle('story-1');
+    await container
+        .read(favoritesControllerProvider.notifier)
+        .toggle('story-1');
     expect(container.read(favoritesControllerProvider).value, {'story-1'});
 
-    await container.read(favoritesControllerProvider.notifier).toggle('story-1');
+    await container
+        .read(favoritesControllerProvider.notifier)
+        .toggle('story-1');
     expect(container.read(favoritesControllerProvider).value, isEmpty);
   });
 
@@ -40,7 +42,9 @@ void main() {
     await container.read(favoritesControllerProvider.future);
     fakeRepository.shouldFail = true;
 
-    await container.read(favoritesControllerProvider.notifier).toggle('story-1');
+    await container
+        .read(favoritesControllerProvider.notifier)
+        .toggle('story-1');
 
     expect(container.read(favoritesControllerProvider).value, isEmpty);
   });

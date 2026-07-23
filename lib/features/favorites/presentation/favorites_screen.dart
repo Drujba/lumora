@@ -6,6 +6,7 @@ import '../../../app/router/route_paths.dart';
 import '../../../core/constants/app_spacing.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/loading_indicator.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import '../../stories/application/story_providers.dart';
 import '../../stories/presentation/widgets/story_list_tile.dart';
 import '../application/favorites_controller.dart';
@@ -18,6 +19,7 @@ class FavoritesScreen extends ConsumerWidget {
     final storiesAsync = ref.watch(myStoriesProvider);
     final favoritesAsync = ref.watch(favoritesControllerProvider);
     final textTheme = Theme.of(context).textTheme;
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       backgroundColor: AppColors.backgroundPrimary,
@@ -27,12 +29,13 @@ class FavoritesScreen extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Favorites', style: textTheme.headlineLarge),
+              Text(l10n.favorites, style: textTheme.headlineLarge),
               const SizedBox(height: AppSpacing.lg),
               Expanded(
                 child: storiesAsync.when(
                   data: (stories) {
-                    final favoriteIds = favoritesAsync.value ?? const <String>{};
+                    final favoriteIds =
+                        favoritesAsync.value ?? const <String>{};
                     final favoriteStories = stories
                         .where((story) => favoriteIds.contains(story.id))
                         .toList();
@@ -40,7 +43,7 @@ class FavoritesScreen extends ConsumerWidget {
                     if (favoriteStories.isEmpty) {
                       return Center(
                         child: Text(
-                          'No favorites yet — tap the heart on a story to save it here.',
+                          l10n.noFavoritesYet,
                           textAlign: TextAlign.center,
                           style: textTheme.bodyMedium,
                         ),
@@ -70,7 +73,7 @@ class FavoritesScreen extends ConsumerWidget {
                   loading: () => const Center(child: LoadingIndicator()),
                   error: (error, _) => Center(
                     child: Text(
-                      'Could not load favorites.',
+                      l10n.couldNotLoadFavorites,
                       style: textTheme.bodyMedium,
                     ),
                   ),

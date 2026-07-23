@@ -1,8 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:lumora/app/app.dart';
+import 'package:lumora/core/services/shared_preferences_provider.dart';
 import 'package:lumora/features/splash/application/splash_controller.dart';
 
 void main() {
@@ -11,10 +13,14 @@ void main() {
   });
 
   testWidgets('renders the splash screen with the app name', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final sharedPreferences = await SharedPreferences.getInstance();
+
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
           splashDestinationProvider.overrideWith((ref) async => '/onboarding'),
+          sharedPreferencesProvider.overrideWithValue(sharedPreferences),
         ],
         child: const LumoraApp(),
       ),

@@ -1,0 +1,109 @@
+{
+  "@@locale": "en",
+
+  "onboardingSkip": "Skip",
+  "onboardingNext": "Next",
+  "onboardingGetStarted": "Get Started",
+
+  "onboardingSlide1Title": "Drift into better sleep",
+  "onboardingSlide1Description": "AI-crafted bedtime stories, written fresh for you every night.",
+  "onboardingSlide2Title": "Choose your story",
+  "onboardingSlide2Description": "Pick a mood, a theme, a narrator — Lumora writes it just for you.",
+  "onboardingSlide3Title": "Fall asleep to a soothing voice",
+  "onboardingSlide3Description": "Natural narration paired with calming soundscapes.",
+  "onboardingSlide4Title": "Track your rest",
+  "onboardingSlide4Description": "Revisit your sleep history and favorite stories anytime.",
+
+  "authCreateAccountTitle": "Create your account",
+  "authWelcomeBackTitle": "Welcome back",
+  "authCreateAccountSubtitle": "Start drifting off to stories made for you.",
+  "authWelcomeBackSubtitle": "Sign in to pick up where you left off.",
+  "emailLabel": "Email",
+  "passwordLabel": "Password",
+  "emailValidationError": "Enter a valid email address",
+  "passwordValidationError": "Password must be at least 6 characters",
+  "signUp": "Sign Up",
+  "signIn": "Sign In",
+  "authToggleToSignIn": "Already have an account? Sign In",
+  "authToggleToSignUp": "Don't have an account? Sign Up",
+  "or": "or",
+  "continueAsGuest": "Continue as Guest",
+
+  "greetingMorning": "Good morning",
+  "greetingAfternoon": "Good afternoon",
+  "greetingEvening": "Good evening",
+  "sleepWellTonight": "Sleep well tonight",
+  "createStoryCardTitle": "Create a new story",
+  "createStoryCardSubtitle": "Pick a mood, a theme, a narrator — Lumora will write it just for you.",
+  "yourStories": "Your Stories",
+  "noStoriesYet": "No stories yet — create your first one above.",
+  "couldNotLoadStories": "Could not load your stories.",
+
+  "navHome": "Home",
+  "favorites": "Favorites",
+  "noFavoritesYet": "No favorites yet — tap the heart on a story to save it here.",
+  "couldNotLoadFavorites": "Could not load favorites.",
+
+  "createAStory": "Create a Story",
+  "moodLabel": "Mood",
+  "themeLabel": "Theme",
+  "narratorLabel": "Narrator",
+  "ageLabel": "Age",
+  "lengthLabel": "Length",
+  "generateStory": "Generate Story",
+  "minutesShort": "{minutes} min",
+  "@minutesShort": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+
+  "moodCalm": "Calm",
+  "moodAdventurous": "Adventurous",
+  "moodWhimsical": "Whimsical",
+  "moodUplifting": "Uplifting",
+  "themeEnchantedForest": "Enchanted Forest",
+  "themeOceanVoyage": "Ocean Voyage",
+  "themeOuterSpace": "Outer Space",
+  "themeCozyCottage": "Cozy Cottage",
+  "themeMountainJourney": "Mountain Journey",
+  "narratorGentleGuide": "Gentle Guide",
+  "narratorWiseOldOwl": "Wise Old Owl",
+  "narratorYourOwnAdventure": "Your Own Adventure",
+  "ageToddler": "Toddler (2-4)",
+  "ageYoungChild": "Young Child (5-7)",
+  "ageOlderChild": "Older Child (8-11)",
+  "ageTeenAdult": "Teen & Adult",
+
+  "yourStory": "Your Story",
+  "voiceLabel": "Voice",
+  "generateNarration": "Generate Narration",
+  "play": "Play",
+
+  "sleepTimerTooltip": "Sleep timer",
+  "sleepTimerTitle": "Sleep Timer",
+  "sleepTimerOff": "Off",
+  "sleepTimerMinutes": "{minutes} minutes",
+  "@sleepTimerMinutes": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "sleepTimerRemaining": "Sleep timer · {time}",
+  "@sleepTimerRemaining": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+
+  "tryAgain": "Try again",
+
+  "profileTitle": "Profile",
+  "profileGuest": "Guest",
+  "profileSignedIn": "Signed in",
+  "signOut": "Sign Out",
+
+  "settingsTitle": "Settings",
+  "settingsLanguage": "Language",
+  "settingsLanguageSystemDefault": "System Default"
+}

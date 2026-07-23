@@ -10,7 +10,9 @@ import 'favorite_providers.dart';
 class FavoritesController extends AsyncNotifier<Set<String>> {
   @override
   FutureOr<Set<String>> build() async {
-    final result = await ref.read(favoriteRepositoryProvider).getFavoriteStoryIds();
+    final result = await ref
+        .read(favoriteRepositoryProvider)
+        .getFavoriteStoryIds();
     return result.when(ok: (ids) => ids, err: (failure) => throw failure);
   }
 

@@ -8,6 +8,7 @@ import '../../../../core/network/failure.dart';
 import '../../../../core/utils/context_extensions.dart';
 import '../../../../core/widgets/primary_button.dart';
 import '../../../../core/widgets/selectable_chip_group.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 import '../../../player/presentation/player_args.dart';
 import '../../application/audio_generation_controller.dart';
 import '../../domain/story.dart';
@@ -46,6 +47,8 @@ class _NarrationSectionState extends ConsumerState<NarrationSection> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     ref.listen(audioGenerationControllerProvider, (previous, next) {
       next.whenOrNull(
         data: (audio) {
@@ -67,7 +70,7 @@ class _NarrationSectionState extends ConsumerState<NarrationSection> {
     final existingAudio = widget.existingAudio;
     if (existingAudio != null) {
       return PrimaryButton(
-        label: 'Play',
+        label: l10n.play,
         onPressed: () => context.push(
           RoutePaths.player,
           extra: PlayerArgs(story: widget.story, audio: existingAudio),
@@ -81,7 +84,7 @@ class _NarrationSectionState extends ConsumerState<NarrationSection> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SelectableChipGroup<String>(
-          label: 'Voice',
+          label: l10n.voiceLabel,
           options: voiceOptions.map((voice) => voice.id).toList(),
           selected: _voiceId,
           labelBuilder: (value) => value,
@@ -89,7 +92,7 @@ class _NarrationSectionState extends ConsumerState<NarrationSection> {
         ),
         const SizedBox(height: AppSpacing.md),
         PrimaryButton(
-          label: 'Generate Narration',
+          label: l10n.generateNarration,
           isLoading: isLoading,
           onPressed: _generate,
         ),

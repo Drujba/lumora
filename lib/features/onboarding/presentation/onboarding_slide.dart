@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
-/// Static copy for a single onboarding slide.
+import '../../../l10n/generated/app_localizations.dart';
+
+/// Copy for a single onboarding slide, resolved against the current
+/// [AppLocalizations] rather than stored as static const data.
 class OnboardingSlide {
   const OnboardingSlide({
     required this.icon,
@@ -13,27 +16,25 @@ class OnboardingSlide {
   final String description;
 }
 
-const List<OnboardingSlide> onboardingSlides = [
+List<OnboardingSlide> onboardingSlides(AppLocalizations l10n) => [
   OnboardingSlide(
     icon: Icons.nights_stay_rounded,
-    title: 'Drift into better sleep',
-    description:
-        'AI-crafted bedtime stories, written fresh for you every night.',
+    title: l10n.onboardingSlide1Title,
+    description: l10n.onboardingSlide1Description,
   ),
   OnboardingSlide(
     icon: Icons.auto_stories_rounded,
-    title: 'Choose your story',
-    description:
-        'Pick a mood, a theme, a narrator — Lumora writes it just for you.',
+    title: l10n.onboardingSlide2Title,
+    description: l10n.onboardingSlide2Description,
   ),
   OnboardingSlide(
     icon: Icons.graphic_eq_rounded,
-    title: 'Fall asleep to a soothing voice',
-    description: 'Natural narration paired with calming soundscapes.',
+    title: l10n.onboardingSlide3Title,
+    description: l10n.onboardingSlide3Description,
   ),
   OnboardingSlide(
     icon: Icons.insights_rounded,
-    title: 'Track your rest',
-    description: 'Revisit your sleep history and favorite stories anytime.',
+    title: l10n.onboardingSlide4Title,
+    description: l10n.onboardingSlide4Description,
   ),
 ];
