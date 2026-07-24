@@ -10,6 +10,7 @@ import '../../../core/widgets/primary_button.dart';
 import '../../../core/widgets/section_overline.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../auth/application/auth_providers.dart';
+import '../../onboarding/application/personalization_providers.dart';
 import '../../player/application/default_sleep_timer_provider.dart';
 import '../../player/domain/sleep_timer_option.dart';
 import '../../stories/application/story_providers.dart';
@@ -31,6 +32,8 @@ class ProfileScreen extends ConsumerWidget {
       (sum, story) => sum + story.lengthMinutes,
     );
     final defaultSleepTimer = ref.watch(defaultSleepTimerProvider);
+    final interestsCount =
+        ref.watch(personalizationControllerProvider)?.interests.length ?? 0;
 
     return Scaffold(
       backgroundColor: AppColors.backgroundPrimary,
@@ -82,7 +85,8 @@ class ProfileScreen extends ConsumerWidget {
             _SettingsListTile(
               icon: Icons.auto_awesome_rounded,
               label: l10n.interests,
-              onTap: () => _showComingSoon(context, l10n, l10n.interests),
+              trailing: l10n.topicCountPlural(interestsCount),
+              onTap: () => context.push(RoutePaths.editInterests),
             ),
             _SettingsListTile(
               icon: Icons.bedtime_outlined,

@@ -2,17 +2,56 @@
   "@@locale": "en",
 
   "onboardingSkip": "Skip",
+  "onboardingSkipAll": "Skip for now",
   "onboardingNext": "Next",
+  "onboardingBack": "Back",
   "onboardingGetStarted": "Get Started",
 
   "onboardingSlide1Title": "Drift into better sleep",
   "onboardingSlide1Description": "AI-crafted bedtime stories, written fresh for you every night.",
-  "onboardingSlide2Title": "Choose your story",
-  "onboardingSlide2Description": "Pick a mood, a theme, a narrator — Lumora writes it just for you.",
-  "onboardingSlide3Title": "Fall asleep to a soothing voice",
-  "onboardingSlide3Description": "Natural narration paired with calming soundscapes.",
-  "onboardingSlide4Title": "Track your rest",
-  "onboardingSlide4Description": "Revisit your sleep history and favorite stories anytime.",
+
+  "onboardingIntentQuestion": "What brings you here tonight?",
+  "onboardingIntentTroubleSleeping": "Trouble sleeping",
+  "onboardingIntentRelax": "Want to relax",
+  "onboardingIntentLearn": "Want to learn something new",
+  "onboardingIntentNews": "Like to unwind with the day's news",
+  "onboardingIntentMix": "A bit of everything",
+
+  "onboardingInterestsQuestion": "What are you curious about?",
+  "onboardingInterestsHint": "Pick at least 3 — you can change these anytime.",
+  "interestAncientGreece": "Ancient Greece",
+  "interestRomanEmpire": "Roman Empire",
+  "interestEgyptianMythology": "Egyptian Mythology",
+  "interestJapaneseCulture": "Japanese Culture",
+  "interestOceanMysteries": "Ocean Mysteries",
+  "interestSpaceExploration": "Space Exploration",
+  "interestDinosaurs": "Dinosaurs",
+  "interestPsychology": "Psychology",
+  "interestNature": "Nature",
+  "interestPhilosophy": "Philosophy",
+  "interestWildlife": "Wildlife",
+  "interestMountains": "Mountains",
+  "interestMeditation": "Meditation",
+  "interestMindfulness": "Mindfulness",
+  "interestTravel": "Travel",
+  "interestHistory": "History",
+  "interestAstronomy": "Astronomy",
+  "interestScience": "Science",
+
+  "onboardingNarratorQuestion": "Meet your narrator",
+  "onboardingNarratorHint": "Tap a voice to hear a short preview.",
+  "narratorPreviewText": "Hi, I'll be your narrator tonight. Let's find something calm to listen to.",
+
+  "onboardingBedtimeQuestion": "When do you usually wind down?",
+  "onboardingBedtimeHint": "We'll use this to suggest the right story length. No notifications yet — just for us to know.",
+
+  "editInterestsTitle": "Your Interests",
+  "topicCountPlural": "{count, plural, one{{count} topic} other{{count} topics}}",
+  "@topicCountPlural": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
 
   "authCreateAccountTitle": "Create your account",
   "authWelcomeBackTitle": "Welcome back",

@@ -6,20 +6,24 @@ import 'story_generation_request.dart';
 
 /// Builds a request for "Surprise Me" — no user input at all.
 ///
-/// Lightweight, honest personalization from data the app already has (the
-/// user's own past stories), not a fabricated recommendation model: most of
-/// the time it leans toward a theme the user has actually generated before,
-/// occasionally picks something different on purpose so the feed doesn't
-/// calcify into one topic, and defaults length to whatever they've picked
-/// most often.
+/// Lightweight, honest personalization from data the app already has, not
+/// a fabricated recommendation model: mostly draws from the topics the
+/// user said they're curious about during onboarding (as free text, so it
+/// isn't limited to the fixed theme catalog), falls back to a theme
+/// they've actually generated before, and occasionally picks something
+/// different on purpose so the feed doesn't calcify into one topic.
+/// Length defaults to whatever they've picked most often.
 StoryGenerationRequest buildSurpriseRequest({
   required List<Story> pastStories,
   required String languageCode,
+  List<String> interests = const [],
   Random? random,
 }) {
   final rng = random ?? Random();
 
-  final theme = _weightedTheme(pastStories, rng);
+  final theme = interests.isNotEmpty && rng.nextDouble() < 0.6
+      ? interests[rng.nextInt(interests.length)]
+      : _weightedTheme(pastStories, rng);
   final mood = storyMoods[rng.nextInt(storyMoods.length)];
   final lengthMinutes = _mostCommonLength(pastStories) ?? _randomLength(rng);
 

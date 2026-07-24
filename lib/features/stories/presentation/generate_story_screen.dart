@@ -11,6 +11,7 @@ import '../../../core/utils/context_extensions.dart';
 import '../../../core/widgets/primary_button.dart';
 import '../../../core/widgets/section_overline.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../onboarding/application/personalization_providers.dart';
 import '../application/compose_preferences_provider.dart';
 import '../application/story_generation_controller.dart';
 import '../domain/story_generation_request.dart';
@@ -36,7 +37,9 @@ class GenerateStoryScreen extends ConsumerStatefulWidget {
       _GenerateStoryScreenState();
 }
 
-const _suggestions = [
+/// Shown when the user hasn't picked any onboarding interests to draw
+/// personalized suggestions from.
+const _fallbackSuggestions = [
   'Ancient Greece',
   'Black Holes',
   'Vikings',
@@ -99,6 +102,10 @@ class _GenerateStoryScreenState extends ConsumerState<GenerateStoryScreen> {
     final selectedVoiceId = ref.watch(selectedVoiceIdProvider);
     final femaleVoice = voiceOptions.first;
     final maleVoice = voiceOptions.last;
+    final interests = ref.watch(personalizationControllerProvider)?.interests;
+    final suggestions = interests != null && interests.isNotEmpty
+        ? interests
+        : _fallbackSuggestions;
 
     return Scaffold(
       backgroundColor: AppColors.backgroundPrimary,
@@ -145,7 +152,7 @@ class _GenerateStoryScreenState extends ConsumerState<GenerateStoryScreen> {
                       spacing: AppSpacing.xs,
                       runSpacing: AppSpacing.xs,
                       children: [
-                        for (final suggestion in _suggestions)
+                        for (final suggestion in suggestions)
                           _SuggestionChip(
                             label: suggestion,
                             onTap: () => setState(

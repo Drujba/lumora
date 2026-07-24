@@ -12,7 +12,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingSkip => 'Skip';
 
   @override
+  String get onboardingSkipAll => 'Skip for now';
+
+  @override
   String get onboardingNext => 'Next';
+
+  @override
+  String get onboardingBack => 'Back';
 
   @override
   String get onboardingGetStarted => 'Get Started';
@@ -25,25 +31,114 @@ class AppLocalizationsEn extends AppLocalizations {
       'AI-crafted bedtime stories, written fresh for you every night.';
 
   @override
-  String get onboardingSlide2Title => 'Choose your story';
+  String get onboardingIntentQuestion => 'What brings you here tonight?';
 
   @override
-  String get onboardingSlide2Description =>
-      'Pick a mood, a theme, a narrator — Lumora writes it just for you.';
+  String get onboardingIntentTroubleSleeping => 'Trouble sleeping';
 
   @override
-  String get onboardingSlide3Title => 'Fall asleep to a soothing voice';
+  String get onboardingIntentRelax => 'Want to relax';
 
   @override
-  String get onboardingSlide3Description =>
-      'Natural narration paired with calming soundscapes.';
+  String get onboardingIntentLearn => 'Want to learn something new';
 
   @override
-  String get onboardingSlide4Title => 'Track your rest';
+  String get onboardingIntentNews => 'Like to unwind with the day\'s news';
 
   @override
-  String get onboardingSlide4Description =>
-      'Revisit your sleep history and favorite stories anytime.';
+  String get onboardingIntentMix => 'A bit of everything';
+
+  @override
+  String get onboardingInterestsQuestion => 'What are you curious about?';
+
+  @override
+  String get onboardingInterestsHint =>
+      'Pick at least 3 — you can change these anytime.';
+
+  @override
+  String get interestAncientGreece => 'Ancient Greece';
+
+  @override
+  String get interestRomanEmpire => 'Roman Empire';
+
+  @override
+  String get interestEgyptianMythology => 'Egyptian Mythology';
+
+  @override
+  String get interestJapaneseCulture => 'Japanese Culture';
+
+  @override
+  String get interestOceanMysteries => 'Ocean Mysteries';
+
+  @override
+  String get interestSpaceExploration => 'Space Exploration';
+
+  @override
+  String get interestDinosaurs => 'Dinosaurs';
+
+  @override
+  String get interestPsychology => 'Psychology';
+
+  @override
+  String get interestNature => 'Nature';
+
+  @override
+  String get interestPhilosophy => 'Philosophy';
+
+  @override
+  String get interestWildlife => 'Wildlife';
+
+  @override
+  String get interestMountains => 'Mountains';
+
+  @override
+  String get interestMeditation => 'Meditation';
+
+  @override
+  String get interestMindfulness => 'Mindfulness';
+
+  @override
+  String get interestTravel => 'Travel';
+
+  @override
+  String get interestHistory => 'History';
+
+  @override
+  String get interestAstronomy => 'Astronomy';
+
+  @override
+  String get interestScience => 'Science';
+
+  @override
+  String get onboardingNarratorQuestion => 'Meet your narrator';
+
+  @override
+  String get onboardingNarratorHint => 'Tap a voice to hear a short preview.';
+
+  @override
+  String get narratorPreviewText =>
+      'Hi, I\'ll be your narrator tonight. Let\'s find something calm to listen to.';
+
+  @override
+  String get onboardingBedtimeQuestion => 'When do you usually wind down?';
+
+  @override
+  String get onboardingBedtimeHint =>
+      'We\'ll use this to suggest the right story length. No notifications yet — just for us to know.';
+
+  @override
+  String get editInterestsTitle => 'Your Interests';
+
+  @override
+  String topicCountPlural(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count topics',
+      one: '$count topic',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get authCreateAccountTitle => 'Create your account';

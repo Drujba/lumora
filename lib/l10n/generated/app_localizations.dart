@@ -104,11 +104,23 @@ abstract class AppLocalizations {
   /// **'Skip'**
   String get onboardingSkip;
 
+  /// No description provided for @onboardingSkipAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip for now'**
+  String get onboardingSkipAll;
+
   /// No description provided for @onboardingNext.
   ///
   /// In en, this message translates to:
   /// **'Next'**
   String get onboardingNext;
+
+  /// No description provided for @onboardingBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get onboardingBack;
 
   /// No description provided for @onboardingGetStarted.
   ///
@@ -128,41 +140,203 @@ abstract class AppLocalizations {
   /// **'AI-crafted bedtime stories, written fresh for you every night.'**
   String get onboardingSlide1Description;
 
-  /// No description provided for @onboardingSlide2Title.
+  /// No description provided for @onboardingIntentQuestion.
   ///
   /// In en, this message translates to:
-  /// **'Choose your story'**
-  String get onboardingSlide2Title;
+  /// **'What brings you here tonight?'**
+  String get onboardingIntentQuestion;
 
-  /// No description provided for @onboardingSlide2Description.
+  /// No description provided for @onboardingIntentTroubleSleeping.
   ///
   /// In en, this message translates to:
-  /// **'Pick a mood, a theme, a narrator — Lumora writes it just for you.'**
-  String get onboardingSlide2Description;
+  /// **'Trouble sleeping'**
+  String get onboardingIntentTroubleSleeping;
 
-  /// No description provided for @onboardingSlide3Title.
+  /// No description provided for @onboardingIntentRelax.
   ///
   /// In en, this message translates to:
-  /// **'Fall asleep to a soothing voice'**
-  String get onboardingSlide3Title;
+  /// **'Want to relax'**
+  String get onboardingIntentRelax;
 
-  /// No description provided for @onboardingSlide3Description.
+  /// No description provided for @onboardingIntentLearn.
   ///
   /// In en, this message translates to:
-  /// **'Natural narration paired with calming soundscapes.'**
-  String get onboardingSlide3Description;
+  /// **'Want to learn something new'**
+  String get onboardingIntentLearn;
 
-  /// No description provided for @onboardingSlide4Title.
+  /// No description provided for @onboardingIntentNews.
   ///
   /// In en, this message translates to:
-  /// **'Track your rest'**
-  String get onboardingSlide4Title;
+  /// **'Like to unwind with the day\'s news'**
+  String get onboardingIntentNews;
 
-  /// No description provided for @onboardingSlide4Description.
+  /// No description provided for @onboardingIntentMix.
   ///
   /// In en, this message translates to:
-  /// **'Revisit your sleep history and favorite stories anytime.'**
-  String get onboardingSlide4Description;
+  /// **'A bit of everything'**
+  String get onboardingIntentMix;
+
+  /// No description provided for @onboardingInterestsQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you curious about?'**
+  String get onboardingInterestsQuestion;
+
+  /// No description provided for @onboardingInterestsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick at least 3 — you can change these anytime.'**
+  String get onboardingInterestsHint;
+
+  /// No description provided for @interestAncientGreece.
+  ///
+  /// In en, this message translates to:
+  /// **'Ancient Greece'**
+  String get interestAncientGreece;
+
+  /// No description provided for @interestRomanEmpire.
+  ///
+  /// In en, this message translates to:
+  /// **'Roman Empire'**
+  String get interestRomanEmpire;
+
+  /// No description provided for @interestEgyptianMythology.
+  ///
+  /// In en, this message translates to:
+  /// **'Egyptian Mythology'**
+  String get interestEgyptianMythology;
+
+  /// No description provided for @interestJapaneseCulture.
+  ///
+  /// In en, this message translates to:
+  /// **'Japanese Culture'**
+  String get interestJapaneseCulture;
+
+  /// No description provided for @interestOceanMysteries.
+  ///
+  /// In en, this message translates to:
+  /// **'Ocean Mysteries'**
+  String get interestOceanMysteries;
+
+  /// No description provided for @interestSpaceExploration.
+  ///
+  /// In en, this message translates to:
+  /// **'Space Exploration'**
+  String get interestSpaceExploration;
+
+  /// No description provided for @interestDinosaurs.
+  ///
+  /// In en, this message translates to:
+  /// **'Dinosaurs'**
+  String get interestDinosaurs;
+
+  /// No description provided for @interestPsychology.
+  ///
+  /// In en, this message translates to:
+  /// **'Psychology'**
+  String get interestPsychology;
+
+  /// No description provided for @interestNature.
+  ///
+  /// In en, this message translates to:
+  /// **'Nature'**
+  String get interestNature;
+
+  /// No description provided for @interestPhilosophy.
+  ///
+  /// In en, this message translates to:
+  /// **'Philosophy'**
+  String get interestPhilosophy;
+
+  /// No description provided for @interestWildlife.
+  ///
+  /// In en, this message translates to:
+  /// **'Wildlife'**
+  String get interestWildlife;
+
+  /// No description provided for @interestMountains.
+  ///
+  /// In en, this message translates to:
+  /// **'Mountains'**
+  String get interestMountains;
+
+  /// No description provided for @interestMeditation.
+  ///
+  /// In en, this message translates to:
+  /// **'Meditation'**
+  String get interestMeditation;
+
+  /// No description provided for @interestMindfulness.
+  ///
+  /// In en, this message translates to:
+  /// **'Mindfulness'**
+  String get interestMindfulness;
+
+  /// No description provided for @interestTravel.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel'**
+  String get interestTravel;
+
+  /// No description provided for @interestHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get interestHistory;
+
+  /// No description provided for @interestAstronomy.
+  ///
+  /// In en, this message translates to:
+  /// **'Astronomy'**
+  String get interestAstronomy;
+
+  /// No description provided for @interestScience.
+  ///
+  /// In en, this message translates to:
+  /// **'Science'**
+  String get interestScience;
+
+  /// No description provided for @onboardingNarratorQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet your narrator'**
+  String get onboardingNarratorQuestion;
+
+  /// No description provided for @onboardingNarratorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a voice to hear a short preview.'**
+  String get onboardingNarratorHint;
+
+  /// No description provided for @narratorPreviewText.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi, I\'ll be your narrator tonight. Let\'s find something calm to listen to.'**
+  String get narratorPreviewText;
+
+  /// No description provided for @onboardingBedtimeQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'When do you usually wind down?'**
+  String get onboardingBedtimeQuestion;
+
+  /// No description provided for @onboardingBedtimeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll use this to suggest the right story length. No notifications yet — just for us to know.'**
+  String get onboardingBedtimeHint;
+
+  /// No description provided for @editInterestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Interests'**
+  String get editInterestsTitle;
+
+  /// No description provided for @topicCountPlural.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} topic} other{{count} topics}}'**
+  String topicCountPlural(int count);
 
   /// No description provided for @authCreateAccountTitle.
   ///

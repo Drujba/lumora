@@ -5,6 +5,7 @@ import '../../features/auth/presentation/auth_screen.dart';
 import '../../features/discover/presentation/discover_screen.dart';
 import '../../features/favorites/presentation/favorites_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
+import '../../features/onboarding/presentation/edit_interests_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/player/presentation/player_args.dart';
 import '../../features/player/presentation/player_screen.dart';
@@ -62,6 +63,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: RoutePaths.settings,
         builder: (context, state) => const SettingsScreen(),
+      ),
+      GoRoute(
+        path: RoutePaths.editInterests,
+        builder: (context, state) => const EditInterestsScreen(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>

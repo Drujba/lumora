@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/network/failure.dart';
+import '../../onboarding/application/personalization_providers.dart';
 import '../../player/presentation/player_args.dart';
 import '../domain/surprise_pick.dart';
 import '../presentation/voice_options.dart';
@@ -22,9 +23,11 @@ class SurpriseMeController extends AsyncNotifier<PlayerArgs?> {
     state = const AsyncLoading();
 
     final pastStories = ref.read(myStoriesProvider).value ?? const [];
+    final interests = ref.read(personalizationControllerProvider)?.interests;
     final request = buildSurpriseRequest(
       pastStories: pastStories,
       languageCode: languageCode,
+      interests: interests ?? const [],
     );
 
     final story = await ref

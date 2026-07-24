@@ -12,7 +12,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get onboardingSkip => 'Пропустить';
 
   @override
+  String get onboardingSkipAll => 'Пропустить пока';
+
+  @override
   String get onboardingNext => 'Далее';
+
+  @override
+  String get onboardingBack => 'Назад';
 
   @override
   String get onboardingGetStarted => 'Начать';
@@ -25,25 +31,118 @@ class AppLocalizationsRu extends AppLocalizations {
       'Истории на ночь от ИИ — новые истории для вас каждый вечер.';
 
   @override
-  String get onboardingSlide2Title => 'Выберите свою историю';
+  String get onboardingIntentQuestion =>
+      'Что привело вас сюда сегодня вечером?';
 
   @override
-  String get onboardingSlide2Description =>
-      'Выберите настроение, тему и рассказчика — Lumora напишет историю специально для вас.';
+  String get onboardingIntentTroubleSleeping => 'Проблемы со сном';
 
   @override
-  String get onboardingSlide3Title => 'Засыпайте под успокаивающий голос';
+  String get onboardingIntentRelax => 'Хочу расслабиться';
 
   @override
-  String get onboardingSlide3Description =>
-      'Живая озвучка в сочетании с расслабляющими звуками.';
+  String get onboardingIntentLearn => 'Хочу узнать что-то новое';
 
   @override
-  String get onboardingSlide4Title => 'Следите за своим отдыхом';
+  String get onboardingIntentNews => 'Люблю узнавать новости перед сном';
 
   @override
-  String get onboardingSlide4Description =>
-      'Возвращайтесь к истории снов и любимым историям в любое время.';
+  String get onboardingIntentMix => 'Понемногу всего';
+
+  @override
+  String get onboardingInterestsQuestion => 'Что вам интересно?';
+
+  @override
+  String get onboardingInterestsHint =>
+      'Выберите минимум 3 — их всегда можно изменить.';
+
+  @override
+  String get interestAncientGreece => 'Древняя Греция';
+
+  @override
+  String get interestRomanEmpire => 'Римская империя';
+
+  @override
+  String get interestEgyptianMythology => 'Мифология Египта';
+
+  @override
+  String get interestJapaneseCulture => 'Культура Японии';
+
+  @override
+  String get interestOceanMysteries => 'Тайны океана';
+
+  @override
+  String get interestSpaceExploration => 'Освоение космоса';
+
+  @override
+  String get interestDinosaurs => 'Динозавры';
+
+  @override
+  String get interestPsychology => 'Психология';
+
+  @override
+  String get interestNature => 'Природа';
+
+  @override
+  String get interestPhilosophy => 'Философия';
+
+  @override
+  String get interestWildlife => 'Дикая природа';
+
+  @override
+  String get interestMountains => 'Горы';
+
+  @override
+  String get interestMeditation => 'Медитация';
+
+  @override
+  String get interestMindfulness => 'Осознанность';
+
+  @override
+  String get interestTravel => 'Путешествия';
+
+  @override
+  String get interestHistory => 'История';
+
+  @override
+  String get interestAstronomy => 'Астрономия';
+
+  @override
+  String get interestScience => 'Наука';
+
+  @override
+  String get onboardingNarratorQuestion => 'Познакомьтесь с рассказчиком';
+
+  @override
+  String get onboardingNarratorHint =>
+      'Нажмите на голос, чтобы услышать пример.';
+
+  @override
+  String get narratorPreviewText =>
+      'Привет, сегодня вечером я буду вашим рассказчиком. Давайте найдём что-то спокойное для прослушивания.';
+
+  @override
+  String get onboardingBedtimeQuestion => 'Когда вы обычно готовитесь ко сну?';
+
+  @override
+  String get onboardingBedtimeHint =>
+      'Это поможет подобрать подходящую длительность историй. Уведомлений пока нет — это только для нас.';
+
+  @override
+  String get editInterestsTitle => 'Ваши интересы';
+
+  @override
+  String topicCountPlural(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count темы',
+      many: '$count тем',
+      few: '$count темы',
+      one: '$count тема',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get authCreateAccountTitle => 'Создать аккаунт';
