@@ -4,6 +4,7 @@ abstract final class RoutePaths {
   static const String auth = '/auth';
   static const String home = '/home';
   static const String favorites = '/favorites';
+  static const String discover = '/discover';
   static const String profile = '/profile';
   static const String settings = '/settings';
   static const String generateStory = '/generate-story';

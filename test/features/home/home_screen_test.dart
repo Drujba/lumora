@@ -31,7 +31,10 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.text('Sleep well tonight'), findsOneWidget);
-    expect(find.text('Create a new story'), findsOneWidget);
+    expect(find.text("Let's find a story to drift off to."), findsOneWidget);
+    expect(
+      find.text('What would you like to dream about tonight?'),
+      findsOneWidget,
+    );
   });
 }

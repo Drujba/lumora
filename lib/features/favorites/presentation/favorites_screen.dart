@@ -6,9 +6,10 @@ import '../../../app/router/route_paths.dart';
 import '../../../core/constants/app_spacing.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/loading_indicator.dart';
+import '../../../core/widgets/section_overline.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../stories/application/story_providers.dart';
-import '../../stories/presentation/widgets/story_list_tile.dart';
+import '../../stories/presentation/widgets/story_grid_tile.dart';
 import '../application/favorites_controller.dart';
 
 class FavoritesScreen extends ConsumerWidget {
@@ -29,7 +30,23 @@ class FavoritesScreen extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(l10n.favorites, style: textTheme.headlineLarge),
+              SectionOverline(l10n.navLibrary),
+              const SizedBox(height: AppSpacing.xxs),
+              Text(l10n.libraryTitle, style: textTheme.headlineLarge),
+              const SizedBox(height: AppSpacing.xxs),
+              storiesAsync.maybeWhen(
+                data: (stories) {
+                  final favoriteIds = favoritesAsync.value ?? const <String>{};
+                  final count = stories
+                      .where((story) => favoriteIds.contains(story.id))
+                      .length;
+                  return Text(
+                    l10n.storyCountPlural(count),
+                    style: textTheme.bodyMedium,
+                  );
+                },
+                orElse: () => const SizedBox.shrink(),
+              ),
               const SizedBox(height: AppSpacing.lg),
               Expanded(
                 child: storiesAsync.when(
@@ -50,13 +67,18 @@ class FavoritesScreen extends ConsumerWidget {
                       );
                     }
 
-                    return ListView.separated(
+                    return GridView.builder(
                       itemCount: favoriteStories.length,
-                      separatorBuilder: (context, index) =>
-                          const SizedBox(height: AppSpacing.sm),
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2,
+                            mainAxisSpacing: AppSpacing.md,
+                            crossAxisSpacing: AppSpacing.md,
+                            childAspectRatio: 0.72,
+                          ),
                       itemBuilder: (context, index) {
                         final story = favoriteStories[index];
-                        return StoryListTile(
+                        return StoryGridTile(
                           story: story,
                           isFavorite: true,
                           onToggleFavorite: () => ref

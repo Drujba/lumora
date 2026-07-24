@@ -62,5 +62,13 @@ abstract final class AppTextTheme {
       fontWeight: FontWeight.w400,
       color: AppColors.textMuted,
     ),
+    // Repurposed as the small-caps "overline" section label (YOUR LIBRARY,
+    // TONIGHT, COMPOSE, …) — see [SectionOverline].
+    labelSmall: GoogleFonts.plusJakartaSans(
+      fontSize: 12,
+      fontWeight: FontWeight.w600,
+      color: AppColors.accentSecondary,
+      letterSpacing: 2,
+    ),
   );
 }

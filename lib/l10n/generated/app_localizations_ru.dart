@@ -243,6 +243,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get profileTitle => 'Профиль';
 
   @override
+  String get profileHeadline => 'Ваша Lumora';
+
+  @override
   String get profileGuest => 'Гость';
 
   @override
@@ -259,4 +262,159 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsLanguageSystemDefault => 'Как в системе';
+
+  @override
+  String get navLibrary => 'Библиотека';
+
+  @override
+  String get navDiscover => 'Обзор';
+
+  @override
+  String get libraryTitle => 'Сохранённые истории';
+
+  @override
+  String storyCountPlural(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count истории',
+      many: '$count историй',
+      few: '$count истории',
+      one: '$count история',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get discoverHeadline => 'Миры, в которые можно погрузиться';
+
+  @override
+  String get collectionsSectionLabel => 'Подборки';
+
+  @override
+  String get moodsSectionLabel => 'Настроения';
+
+  @override
+  String get tonightOverline => 'Сегодня вечером';
+
+  @override
+  String get homeSubtitle => 'Найдём историю, под которую вы уснёте.';
+
+  @override
+  String get homeSearchHint => 'О чём хотите увидеть сон сегодня?';
+
+  @override
+  String get continueListening => 'Продолжить прослушивание';
+
+  @override
+  String get tonightsSuggestions => 'Предложения на вечер';
+
+  @override
+  String get recentStories => 'Недавние истории';
+
+  @override
+  String get nowPlayingOverline => 'Сейчас играет';
+
+  @override
+  String narratedBy(String voice) {
+    return 'Читает: $voice';
+  }
+
+  @override
+  String get playbackSpeed => 'Скорость';
+
+  @override
+  String get download => 'Скачать';
+
+  @override
+  String get downloaded => 'Скачано';
+
+  @override
+  String profileStats(String stories, String hours) {
+    return '$stories · $hours';
+  }
+
+  @override
+  String hoursOfStories(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours часа историй',
+      many: '$hours часов историй',
+      few: '$hours часа историй',
+      one: '$hours час историй',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get defaultSleepTimer => 'Таймер сна по умолчанию';
+
+  @override
+  String get interests => 'Интересы';
+
+  @override
+  String get bedtimeReminder => 'Напоминание перед сном';
+
+  @override
+  String get helpAndFeedback => 'Помощь и отзывы';
+
+  @override
+  String get helpAndFeedbackBody =>
+      'Вопросы или идеи для Lumora? Напишите нам в любое время.';
+
+  @override
+  String get comingSoon => 'Скоро';
+
+  @override
+  String get comingSoonBody =>
+      'Эта функция пока не реализована — загляните в одно из следующих обновлений.';
+
+  @override
+  String get premiumTitle => 'Lumora Premium';
+
+  @override
+  String get premiumHeadline =>
+      'Безлимитные истории, офлайн-ночи, более живые голоса.';
+
+  @override
+  String get premiumCta => 'Попробовать 7 дней бесплатно';
+
+  @override
+  String get premiumComingSoonBody =>
+      'Подписки ещё не подключены — это превью того, что будет в Premium.';
+
+  @override
+  String get composeOverline => 'Создание';
+
+  @override
+  String get composeHeadline => 'О чём будет сегодняшняя история?';
+
+  @override
+  String get composeHint =>
+      'Тихая прогулка по Флоренции эпохи Возрождения или жизнь далёкой звезды…';
+
+  @override
+  String get voiceFemale => 'Женский';
+
+  @override
+  String get voiceMale => 'Мужской';
+
+  @override
+  String get backgroundLabel => 'Фон';
+
+  @override
+  String get backgroundNone => 'Без фона';
+
+  @override
+  String get backgroundRain => 'Дождь';
+
+  @override
+  String get backgroundOcean => 'Океан';
+
+  @override
+  String get backgroundForest => 'Лес';
+
+  @override
+  String get backgroundFireplace => 'Камин';
 }

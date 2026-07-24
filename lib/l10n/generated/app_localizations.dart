@@ -536,6 +536,12 @@ abstract class AppLocalizations {
   /// **'Profile'**
   String get profileTitle;
 
+  /// No description provided for @profileHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Lumora'**
+  String get profileHeadline;
+
   /// No description provided for @profileGuest.
   ///
   /// In en, this message translates to:
@@ -571,6 +577,258 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'System Default'**
   String get settingsLanguageSystemDefault;
+
+  /// No description provided for @navLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get navLibrary;
+
+  /// No description provided for @navDiscover.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover'**
+  String get navDiscover;
+
+  /// No description provided for @libraryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved Stories'**
+  String get libraryTitle;
+
+  /// No description provided for @storyCountPlural.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} story} other{{count} stories}}'**
+  String storyCountPlural(int count);
+
+  /// No description provided for @discoverHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Worlds to fall into'**
+  String get discoverHeadline;
+
+  /// No description provided for @collectionsSectionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Collections'**
+  String get collectionsSectionLabel;
+
+  /// No description provided for @moodsSectionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Moods'**
+  String get moodsSectionLabel;
+
+  /// No description provided for @tonightOverline.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight'**
+  String get tonightOverline;
+
+  /// No description provided for @homeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s find a story to drift off to.'**
+  String get homeSubtitle;
+
+  /// No description provided for @homeSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like to dream about tonight?'**
+  String get homeSearchHint;
+
+  /// No description provided for @continueListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue Listening'**
+  String get continueListening;
+
+  /// No description provided for @tonightsSuggestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight\'s Suggestions'**
+  String get tonightsSuggestions;
+
+  /// No description provided for @recentStories.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Stories'**
+  String get recentStories;
+
+  /// No description provided for @nowPlayingOverline.
+  ///
+  /// In en, this message translates to:
+  /// **'Now Playing'**
+  String get nowPlayingOverline;
+
+  /// No description provided for @narratedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Narrated by {voice}'**
+  String narratedBy(String voice);
+
+  /// No description provided for @playbackSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get playbackSpeed;
+
+  /// No description provided for @download.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get download;
+
+  /// No description provided for @downloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded'**
+  String get downloaded;
+
+  /// No description provided for @profileStats.
+  ///
+  /// In en, this message translates to:
+  /// **'{stories} · {hours}'**
+  String profileStats(String stories, String hours);
+
+  /// No description provided for @hoursOfStories.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, one{{hours} hour of stories} other{{hours} hours of stories}}'**
+  String hoursOfStories(int hours);
+
+  /// No description provided for @defaultSleepTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Default sleep timer'**
+  String get defaultSleepTimer;
+
+  /// No description provided for @interests.
+  ///
+  /// In en, this message translates to:
+  /// **'Interests'**
+  String get interests;
+
+  /// No description provided for @bedtimeReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Bedtime reminder'**
+  String get bedtimeReminder;
+
+  /// No description provided for @helpAndFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Help & feedback'**
+  String get helpAndFeedback;
+
+  /// No description provided for @helpAndFeedbackBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions or ideas for Lumora? Reach us anytime.'**
+  String get helpAndFeedbackBody;
+
+  /// No description provided for @comingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get comingSoon;
+
+  /// No description provided for @comingSoonBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This isn\'t wired up yet — check back in a future update.'**
+  String get comingSoonBody;
+
+  /// No description provided for @premiumTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lumora Premium'**
+  String get premiumTitle;
+
+  /// No description provided for @premiumHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited stories, offline nights, richer voices.'**
+  String get premiumHeadline;
+
+  /// No description provided for @premiumCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Try free for 7 days'**
+  String get premiumCta;
+
+  /// No description provided for @premiumComingSoonBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions aren\'t set up yet — this is a preview of what Premium will offer.'**
+  String get premiumComingSoonBody;
+
+  /// No description provided for @composeOverline.
+  ///
+  /// In en, this message translates to:
+  /// **'Compose'**
+  String get composeOverline;
+
+  /// No description provided for @composeHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'What should tonight\'s story be about?'**
+  String get composeHeadline;
+
+  /// No description provided for @composeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A quiet walk through Renaissance Florence, or the life of a distant star…'**
+  String get composeHint;
+
+  /// No description provided for @voiceFemale.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get voiceFemale;
+
+  /// No description provided for @voiceMale.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get voiceMale;
+
+  /// No description provided for @backgroundLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Background'**
+  String get backgroundLabel;
+
+  /// No description provided for @backgroundNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get backgroundNone;
+
+  /// No description provided for @backgroundRain.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain'**
+  String get backgroundRain;
+
+  /// No description provided for @backgroundOcean.
+  ///
+  /// In en, this message translates to:
+  /// **'Ocean'**
+  String get backgroundOcean;
+
+  /// No description provided for @backgroundForest.
+  ///
+  /// In en, this message translates to:
+  /// **'Forest'**
+  String get backgroundForest;
+
+  /// No description provided for @backgroundFireplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Fireplace'**
+  String get backgroundFireplace;
 }
 
 class _AppLocalizationsDelegate

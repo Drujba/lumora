@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/auth/presentation/auth_screen.dart';
+import '../../features/discover/presentation/discover_screen.dart';
 import '../../features/favorites/presentation/favorites_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
@@ -11,6 +12,7 @@ import '../../features/profile/presentation/profile_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/splash/presentation/splash_screen.dart';
 import '../../features/stories/domain/story.dart';
+import '../../features/stories/presentation/generate_story_args.dart';
 import '../../features/stories/presentation/generate_story_screen.dart';
 import '../../features/stories/presentation/story_preview_screen.dart';
 import 'app_shell.dart';
@@ -34,7 +36,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: RoutePaths.generateStory,
-        builder: (context, state) => const GenerateStoryScreen(),
+        builder: (context, state) {
+          final args = state.extra as GenerateStoryArgs?;
+          return GenerateStoryScreen(
+            initialMood: args?.mood,
+            initialTheme: args?.theme,
+          );
+        },
       ),
       GoRoute(
         path: RoutePaths.storyPreview,
@@ -67,6 +75,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: RoutePaths.favorites,
                 builder: (context, state) => const FavoritesScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: RoutePaths.discover,
+                builder: (context, state) => const DiscoverScreen(),
               ),
             ],
           ),

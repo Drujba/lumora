@@ -11,6 +11,7 @@ import '../../../../core/widgets/selectable_chip_group.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../player/presentation/player_args.dart';
 import '../../application/audio_generation_controller.dart';
+import '../../application/compose_preferences_provider.dart';
 import '../../domain/story.dart';
 import '../../domain/story_audio.dart';
 import '../voice_options.dart';
@@ -32,7 +33,14 @@ class NarrationSection extends ConsumerStatefulWidget {
 }
 
 class _NarrationSectionState extends ConsumerState<NarrationSection> {
-  String _voiceId = voiceOptions.first.id;
+  late String _voiceId;
+
+  @override
+  void initState() {
+    super.initState();
+    // Defaults to whatever was picked on the Compose screen, if anything.
+    _voiceId = ref.read(selectedVoiceIdProvider);
+  }
 
   void _generate() {
     final selected = voiceOptions.firstWhere((voice) => voice.id == _voiceId);

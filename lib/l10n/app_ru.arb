@@ -84,11 +84,61 @@
   "tryAgain": "Повторить",
 
   "profileTitle": "Профиль",
+  "profileHeadline": "Ваша Lumora",
   "profileGuest": "Гость",
   "profileSignedIn": "Вы вошли",
   "signOut": "Выйти",
 
   "settingsTitle": "Настройки",
   "settingsLanguage": "Язык",
-  "settingsLanguageSystemDefault": "Как в системе"
+  "settingsLanguageSystemDefault": "Как в системе",
+
+  "navLibrary": "Библиотека",
+  "navDiscover": "Обзор",
+
+  "libraryTitle": "Сохранённые истории",
+  "storyCountPlural": "{count, plural, one{{count} история} few{{count} истории} many{{count} историй} other{{count} истории}}",
+
+  "discoverHeadline": "Миры, в которые можно погрузиться",
+  "collectionsSectionLabel": "Подборки",
+  "moodsSectionLabel": "Настроения",
+
+  "tonightOverline": "Сегодня вечером",
+  "homeSubtitle": "Найдём историю, под которую вы уснёте.",
+  "homeSearchHint": "О чём хотите увидеть сон сегодня?",
+  "continueListening": "Продолжить прослушивание",
+  "tonightsSuggestions": "Предложения на вечер",
+  "recentStories": "Недавние истории",
+
+  "nowPlayingOverline": "Сейчас играет",
+  "narratedBy": "Читает: {voice}",
+  "playbackSpeed": "Скорость",
+  "download": "Скачать",
+  "downloaded": "Скачано",
+
+  "profileStats": "{stories} · {hours}",
+  "hoursOfStories": "{hours, plural, one{{hours} час историй} few{{hours} часа историй} many{{hours} часов историй} other{{hours} часа историй}}",
+  "defaultSleepTimer": "Таймер сна по умолчанию",
+  "interests": "Интересы",
+  "bedtimeReminder": "Напоминание перед сном",
+  "helpAndFeedback": "Помощь и отзывы",
+  "helpAndFeedbackBody": "Вопросы или идеи для Lumora? Напишите нам в любое время.",
+  "comingSoon": "Скоро",
+  "comingSoonBody": "Эта функция пока не реализована — загляните в одно из следующих обновлений.",
+  "premiumTitle": "Lumora Premium",
+  "premiumHeadline": "Безлимитные истории, офлайн-ночи, более живые голоса.",
+  "premiumCta": "Попробовать 7 дней бесплатно",
+  "premiumComingSoonBody": "Подписки ещё не подключены — это превью того, что будет в Premium.",
+
+  "composeOverline": "Создание",
+  "composeHeadline": "О чём будет сегодняшняя история?",
+  "composeHint": "Тихая прогулка по Флоренции эпохи Возрождения или жизнь далёкой звезды…",
+  "voiceFemale": "Женский",
+  "voiceMale": "Мужской",
+  "backgroundLabel": "Фон",
+  "backgroundNone": "Без фона",
+  "backgroundRain": "Дождь",
+  "backgroundOcean": "Океан",
+  "backgroundForest": "Лес",
+  "backgroundFireplace": "Камин"
 }

@@ -99,11 +99,82 @@
   "tryAgain": "Try again",
 
   "profileTitle": "Profile",
+  "profileHeadline": "Your Lumora",
   "profileGuest": "Guest",
   "profileSignedIn": "Signed in",
   "signOut": "Sign Out",
 
   "settingsTitle": "Settings",
   "settingsLanguage": "Language",
-  "settingsLanguageSystemDefault": "System Default"
+  "settingsLanguageSystemDefault": "System Default",
+
+  "navLibrary": "Library",
+  "navDiscover": "Discover",
+
+  "libraryTitle": "Saved Stories",
+  "storyCountPlural": "{count, plural, one{{count} story} other{{count} stories}}",
+  "@storyCountPlural": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+
+  "discoverHeadline": "Worlds to fall into",
+  "collectionsSectionLabel": "Collections",
+  "moodsSectionLabel": "Moods",
+
+  "tonightOverline": "Tonight",
+  "homeSubtitle": "Let's find a story to drift off to.",
+  "homeSearchHint": "What would you like to dream about tonight?",
+  "continueListening": "Continue Listening",
+  "tonightsSuggestions": "Tonight's Suggestions",
+  "recentStories": "Recent Stories",
+
+  "nowPlayingOverline": "Now Playing",
+  "narratedBy": "Narrated by {voice}",
+  "@narratedBy": {
+    "placeholders": {
+      "voice": { "type": "String" }
+    }
+  },
+  "playbackSpeed": "Speed",
+  "download": "Download",
+  "downloaded": "Downloaded",
+
+  "profileStats": "{stories} · {hours}",
+  "@profileStats": {
+    "placeholders": {
+      "stories": { "type": "String" },
+      "hours": { "type": "String" }
+    }
+  },
+  "hoursOfStories": "{hours, plural, one{{hours} hour of stories} other{{hours} hours of stories}}",
+  "@hoursOfStories": {
+    "placeholders": {
+      "hours": { "type": "int" }
+    }
+  },
+  "defaultSleepTimer": "Default sleep timer",
+  "interests": "Interests",
+  "bedtimeReminder": "Bedtime reminder",
+  "helpAndFeedback": "Help & feedback",
+  "helpAndFeedbackBody": "Questions or ideas for Lumora? Reach us anytime.",
+  "comingSoon": "Coming soon",
+  "comingSoonBody": "This isn't wired up yet — check back in a future update.",
+  "premiumTitle": "Lumora Premium",
+  "premiumHeadline": "Unlimited stories, offline nights, richer voices.",
+  "premiumCta": "Try free for 7 days",
+  "premiumComingSoonBody": "Subscriptions aren't set up yet — this is a preview of what Premium will offer.",
+
+  "composeOverline": "Compose",
+  "composeHeadline": "What should tonight's story be about?",
+  "composeHint": "A quiet walk through Renaissance Florence, or the life of a distant star…",
+  "voiceFemale": "Female",
+  "voiceMale": "Male",
+  "backgroundLabel": "Background",
+  "backgroundNone": "None",
+  "backgroundRain": "Rain",
+  "backgroundOcean": "Ocean",
+  "backgroundForest": "Forest",
+  "backgroundFireplace": "Fireplace"
 }

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/router/route_paths.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/widgets/loading_indicator.dart';
+import '../../../../core/widgets/section_overline.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../favorites/application/favorites_controller.dart';
 import '../../../stories/application/story_providers.dart';
@@ -24,7 +25,7 @@ class YourStoriesSection extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(l10n.yourStories, style: textTheme.titleLarge),
+        SectionOverline(l10n.recentStories, muted: true),
         const SizedBox(height: AppSpacing.sm),
         storiesAsync.when(
           data: (stories) {

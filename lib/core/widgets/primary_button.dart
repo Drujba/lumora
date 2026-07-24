@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../constants/app_durations.dart';
+import '../theme/app_colors.dart';
 import 'loading_indicator.dart';
 
 /// Full-width primary call-to-action button with a built-in loading state.
@@ -25,7 +26,10 @@ class PrimaryButton extends StatelessWidget {
         child: AnimatedSwitcher(
           duration: AppDurations.fast,
           child: isLoading
-              ? const LoadingIndicator(size: 20)
+              ? const LoadingIndicator(
+                  size: 20,
+                  color: AppColors.accentOnPrimary,
+                )
               : Text(label, key: ValueKey(label)),
         ),
       ),

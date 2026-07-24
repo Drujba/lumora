@@ -4,18 +4,25 @@ import '../theme/app_colors.dart';
 
 /// App-wide loading spinner, sized for inline or full-screen use.
 class LoadingIndicator extends StatelessWidget {
-  const LoadingIndicator({super.key, this.size = 28});
+  const LoadingIndicator({super.key, this.size = 28, this.color});
 
   final double size;
+
+  /// Defaults to [AppColors.accentPrimary], which reads well on dark
+  /// backgrounds. Pass [AppColors.accentOnPrimary] when placing this on
+  /// top of an accent-filled surface instead (e.g. inside [PrimaryButton]).
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       width: size,
       height: size,
-      child: const CircularProgressIndicator(
+      child: CircularProgressIndicator(
         strokeWidth: 2.5,
-        valueColor: AlwaysStoppedAnimation<Color>(AppColors.accentPrimary),
+        valueColor: AlwaysStoppedAnimation<Color>(
+          color ?? AppColors.accentPrimary,
+        ),
       ),
     );
   }

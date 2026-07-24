@@ -45,7 +45,7 @@ abstract final class AppTheme {
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.accentPrimary,
-          foregroundColor: Colors.white,
+          foregroundColor: AppColors.accentOnPrimary,
           disabledBackgroundColor: AppColors.surfaceElevated,
           disabledForegroundColor: AppColors.textMuted,
           padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 24),

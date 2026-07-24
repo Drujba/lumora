@@ -243,6 +243,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileTitle => 'Profile';
 
   @override
+  String get profileHeadline => 'Your Lumora';
+
+  @override
   String get profileGuest => 'Guest';
 
   @override
@@ -259,4 +262,155 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsLanguageSystemDefault => 'System Default';
+
+  @override
+  String get navLibrary => 'Library';
+
+  @override
+  String get navDiscover => 'Discover';
+
+  @override
+  String get libraryTitle => 'Saved Stories';
+
+  @override
+  String storyCountPlural(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stories',
+      one: '$count story',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get discoverHeadline => 'Worlds to fall into';
+
+  @override
+  String get collectionsSectionLabel => 'Collections';
+
+  @override
+  String get moodsSectionLabel => 'Moods';
+
+  @override
+  String get tonightOverline => 'Tonight';
+
+  @override
+  String get homeSubtitle => 'Let\'s find a story to drift off to.';
+
+  @override
+  String get homeSearchHint => 'What would you like to dream about tonight?';
+
+  @override
+  String get continueListening => 'Continue Listening';
+
+  @override
+  String get tonightsSuggestions => 'Tonight\'s Suggestions';
+
+  @override
+  String get recentStories => 'Recent Stories';
+
+  @override
+  String get nowPlayingOverline => 'Now Playing';
+
+  @override
+  String narratedBy(String voice) {
+    return 'Narrated by $voice';
+  }
+
+  @override
+  String get playbackSpeed => 'Speed';
+
+  @override
+  String get download => 'Download';
+
+  @override
+  String get downloaded => 'Downloaded';
+
+  @override
+  String profileStats(String stories, String hours) {
+    return '$stories · $hours';
+  }
+
+  @override
+  String hoursOfStories(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours hours of stories',
+      one: '$hours hour of stories',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get defaultSleepTimer => 'Default sleep timer';
+
+  @override
+  String get interests => 'Interests';
+
+  @override
+  String get bedtimeReminder => 'Bedtime reminder';
+
+  @override
+  String get helpAndFeedback => 'Help & feedback';
+
+  @override
+  String get helpAndFeedbackBody =>
+      'Questions or ideas for Lumora? Reach us anytime.';
+
+  @override
+  String get comingSoon => 'Coming soon';
+
+  @override
+  String get comingSoonBody =>
+      'This isn\'t wired up yet — check back in a future update.';
+
+  @override
+  String get premiumTitle => 'Lumora Premium';
+
+  @override
+  String get premiumHeadline =>
+      'Unlimited stories, offline nights, richer voices.';
+
+  @override
+  String get premiumCta => 'Try free for 7 days';
+
+  @override
+  String get premiumComingSoonBody =>
+      'Subscriptions aren\'t set up yet — this is a preview of what Premium will offer.';
+
+  @override
+  String get composeOverline => 'Compose';
+
+  @override
+  String get composeHeadline => 'What should tonight\'s story be about?';
+
+  @override
+  String get composeHint =>
+      'A quiet walk through Renaissance Florence, or the life of a distant star…';
+
+  @override
+  String get voiceFemale => 'Female';
+
+  @override
+  String get voiceMale => 'Male';
+
+  @override
+  String get backgroundLabel => 'Background';
+
+  @override
+  String get backgroundNone => 'None';
+
+  @override
+  String get backgroundRain => 'Rain';
+
+  @override
+  String get backgroundOcean => 'Ocean';
+
+  @override
+  String get backgroundForest => 'Forest';
+
+  @override
+  String get backgroundFireplace => 'Fireplace';
 }

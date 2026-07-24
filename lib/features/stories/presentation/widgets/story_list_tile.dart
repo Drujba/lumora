@@ -4,6 +4,7 @@ import '../../../../core/constants/app_radius.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../domain/story.dart';
+import 'story_cover_art.dart';
 
 class StoryListTile extends StatelessWidget {
   const StoryListTile({
@@ -33,6 +34,15 @@ class StoryListTile extends StatelessWidget {
           padding: const EdgeInsets.all(AppSpacing.md),
           child: Row(
             children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(AppRadius.small),
+                child: SizedBox(
+                  width: 48,
+                  height: 48,
+                  child: StoryCoverArt(theme: story.theme),
+                ),
+              ),
+              const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
