@@ -313,6 +313,30 @@ class AppLocalizationsRu extends AppLocalizations {
   String get recentStories => 'Недавние истории';
 
   @override
+  String get surpriseMeTitle => 'Удиви меня';
+
+  @override
+  String get surpriseMeSubtitle => 'Подберём что-нибудь спокойное на сегодня.';
+
+  @override
+  String get surpriseMeLoading1 => 'Подбираем что-то спокойное на сегодня…';
+
+  @override
+  String get surpriseMeLoading2 => 'Пишем историю…';
+
+  @override
+  String get surpriseMeLoading3 => 'Подбираем подходящий голос…';
+
+  @override
+  String get surpriseMeError =>
+      'Не получилось собрать историю на сегодня. Попробуем ещё раз?';
+
+  @override
+  String becauseYouLike(String theme) {
+    return 'Раз вам нравится $theme';
+  }
+
+  @override
   String get nowPlayingOverline => 'Сейчас играет';
 
   @override

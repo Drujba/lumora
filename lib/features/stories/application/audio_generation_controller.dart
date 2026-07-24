@@ -15,7 +15,10 @@ class AudioGenerationController extends AsyncNotifier<StoryAudio?> {
   @override
   FutureOr<StoryAudio?> build() => null;
 
-  Future<void> generate({
+  /// Returns the generated [StoryAudio] on success, `null` on failure
+  /// (`state` carries the failure either way, for callers that only watch
+  /// it).
+  Future<StoryAudio?> generate({
     required Story story,
     required String voiceId,
     required String voiceName,
@@ -28,7 +31,7 @@ class AudioGenerationController extends AsyncNotifier<StoryAudio?> {
         const AuthFailure('You must be signed in to generate audio.'),
         StackTrace.current,
       );
-      return;
+      return null;
     }
 
     final narration = await ref
@@ -38,7 +41,7 @@ class AudioGenerationController extends AsyncNotifier<StoryAudio?> {
     switch (narration) {
       case Err(:final failure):
         state = AsyncError<StoryAudio?>(failure, StackTrace.current);
-        return;
+        return null;
       case Ok(:final value):
         final uploaded = await ref
             .read(audioStorageServiceProvider)
@@ -47,7 +50,7 @@ class AudioGenerationController extends AsyncNotifier<StoryAudio?> {
         switch (uploaded) {
           case Err(:final failure):
             state = AsyncError<StoryAudio?>(failure, StackTrace.current);
-            return;
+            return null;
           case Ok(value: final path):
             final saved = await ref
                 .read(storyAudioRepositoryProvider)
@@ -63,6 +66,7 @@ class AudioGenerationController extends AsyncNotifier<StoryAudio?> {
                   AsyncError<StoryAudio?>(failure, StackTrace.current),
             );
             if (saved.isOk) ref.invalidate(storyAudioProvider(story.id));
+            return saved.when(ok: (audio) => audio, err: (_) => null);
         }
     }
   }

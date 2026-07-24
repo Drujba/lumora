@@ -15,7 +15,9 @@ class StoryGenerationController extends AsyncNotifier<Story?> {
   @override
   FutureOr<Story?> build() => null;
 
-  Future<void> generate(StoryGenerationRequest request) async {
+  /// Returns the generated [Story] on success, `null` on failure (`state`
+  /// carries the failure either way, for callers that only watch it).
+  Future<Story?> generate(StoryGenerationRequest request) async {
     state = const AsyncLoading();
 
     final user = ref.read(authRepositoryProvider).currentUser;
@@ -24,7 +26,7 @@ class StoryGenerationController extends AsyncNotifier<Story?> {
         const AuthFailure('You must be signed in to create a story.'),
         StackTrace.current,
       );
-      return;
+      return null;
     }
 
     final generated = await ref
@@ -34,7 +36,7 @@ class StoryGenerationController extends AsyncNotifier<Story?> {
     switch (generated) {
       case Err(:final failure):
         state = AsyncError<Story?>(failure, StackTrace.current);
-        return;
+        return null;
       case Ok(:final value):
         final saved = await ref
             .read(storyRepositoryProvider)
@@ -55,6 +57,7 @@ class StoryGenerationController extends AsyncNotifier<Story?> {
           err: (failure) => AsyncError<Story?>(failure, StackTrace.current),
         );
         if (saved.isOk) ref.invalidate(myStoriesProvider);
+        return saved.when(ok: (story) => story, err: (_) => null);
     }
   }
 }

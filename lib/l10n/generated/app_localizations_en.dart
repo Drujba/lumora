@@ -311,6 +311,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recentStories => 'Recent Stories';
 
   @override
+  String get surpriseMeTitle => 'Surprise Me';
+
+  @override
+  String get surpriseMeSubtitle => 'We\'ll pick something calming for tonight.';
+
+  @override
+  String get surpriseMeLoading1 => 'Choosing something calm for tonight…';
+
+  @override
+  String get surpriseMeLoading2 => 'Writing your story…';
+
+  @override
+  String get surpriseMeLoading3 => 'Finding the right voice…';
+
+  @override
+  String get surpriseMeError =>
+      'Couldn\'t put together tonight\'s story. Mind trying again?';
+
+  @override
+  String becauseYouLike(String theme) {
+    return 'Because you like $theme';
+  }
+
+  @override
   String get nowPlayingOverline => 'Now Playing';
 
   @override

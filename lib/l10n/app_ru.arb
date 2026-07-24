@@ -109,6 +109,13 @@
   "continueListening": "Продолжить прослушивание",
   "tonightsSuggestions": "Предложения на вечер",
   "recentStories": "Недавние истории",
+  "surpriseMeTitle": "Удиви меня",
+  "surpriseMeSubtitle": "Подберём что-нибудь спокойное на сегодня.",
+  "surpriseMeLoading1": "Подбираем что-то спокойное на сегодня…",
+  "surpriseMeLoading2": "Пишем историю…",
+  "surpriseMeLoading3": "Подбираем подходящий голос…",
+  "surpriseMeError": "Не получилось собрать историю на сегодня. Попробуем ещё раз?",
+  "becauseYouLike": "Раз вам нравится {theme}",
 
   "nowPlayingOverline": "Сейчас играет",
   "narratedBy": "Читает: {voice}",

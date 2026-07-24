@@ -15,6 +15,7 @@ import '../../features/stories/domain/story.dart';
 import '../../features/stories/presentation/generate_story_args.dart';
 import '../../features/stories/presentation/generate_story_screen.dart';
 import '../../features/stories/presentation/story_preview_screen.dart';
+import '../../features/stories/presentation/surprise_me_loading_screen.dart';
 import 'app_shell.dart';
 import 'route_paths.dart';
 
@@ -43,6 +44,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             initialTheme: args?.theme,
           );
         },
+      ),
+      GoRoute(
+        path: RoutePaths.surpriseMe,
+        builder: (context, state) => const SurpriseMeLoadingScreen(),
       ),
       GoRoute(
         path: RoutePaths.storyPreview,

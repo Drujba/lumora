@@ -129,6 +129,18 @@
   "continueListening": "Continue Listening",
   "tonightsSuggestions": "Tonight's Suggestions",
   "recentStories": "Recent Stories",
+  "surpriseMeTitle": "Surprise Me",
+  "surpriseMeSubtitle": "We'll pick something calming for tonight.",
+  "surpriseMeLoading1": "Choosing something calm for tonight…",
+  "surpriseMeLoading2": "Writing your story…",
+  "surpriseMeLoading3": "Finding the right voice…",
+  "surpriseMeError": "Couldn't put together tonight's story. Mind trying again?",
+  "becauseYouLike": "Because you like {theme}",
+  "@becauseYouLike": {
+    "placeholders": {
+      "theme": { "type": "String" }
+    }
+  },
 
   "nowPlayingOverline": "Now Playing",
   "narratedBy": "Narrated by {voice}",

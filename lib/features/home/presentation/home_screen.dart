@@ -9,8 +9,10 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/section_overline.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../stories/application/story_providers.dart';
+import '../../stories/application/surprise_me_controller.dart';
+import 'widgets/because_you_like_section.dart';
 import 'widgets/continue_listening_card.dart';
-import 'widgets/tonight_suggestions_section.dart';
+import 'widgets/surprise_me_card.dart';
 import 'widgets/your_stories_section.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -42,6 +44,10 @@ class HomeScreen extends ConsumerWidget {
               Text(l10n.homeSubtitle, style: textTheme.bodyMedium),
               const SizedBox(height: AppSpacing.lg),
               _SearchBar(hint: l10n.homeSearchHint),
+              const SizedBox(height: AppSpacing.lg),
+              SurpriseMeCard(
+                onTap: () => _startSurpriseMe(context, ref),
+              ),
               if (stories.isNotEmpty) ...[
                 const SizedBox(height: AppSpacing.xl),
                 SectionOverline(l10n.continueListening, muted: true),
@@ -54,9 +60,7 @@ class HomeScreen extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: AppSpacing.xl),
-                SectionOverline(l10n.tonightsSuggestions, muted: true),
-                const SizedBox(height: AppSpacing.sm),
-                TonightSuggestionsSection(stories: stories),
+                BecauseYouLikeSection(stories: stories),
               ],
               const SizedBox(height: AppSpacing.xl),
               const YourStoriesSection(),
@@ -65,6 +69,13 @@ class HomeScreen extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  void _startSurpriseMe(BuildContext context, WidgetRef ref) {
+    ref
+        .read(surpriseMeControllerProvider.notifier)
+        .generate(languageCode: Localizations.localeOf(context).languageCode);
+    context.push(RoutePaths.surpriseMe);
   }
 }
 

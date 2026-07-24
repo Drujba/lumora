@@ -656,6 +656,48 @@ abstract class AppLocalizations {
   /// **'Recent Stories'**
   String get recentStories;
 
+  /// No description provided for @surpriseMeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Surprise Me'**
+  String get surpriseMeTitle;
+
+  /// No description provided for @surpriseMeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll pick something calming for tonight.'**
+  String get surpriseMeSubtitle;
+
+  /// No description provided for @surpriseMeLoading1.
+  ///
+  /// In en, this message translates to:
+  /// **'Choosing something calm for tonight…'**
+  String get surpriseMeLoading1;
+
+  /// No description provided for @surpriseMeLoading2.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing your story…'**
+  String get surpriseMeLoading2;
+
+  /// No description provided for @surpriseMeLoading3.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding the right voice…'**
+  String get surpriseMeLoading3;
+
+  /// No description provided for @surpriseMeError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t put together tonight\'s story. Mind trying again?'**
+  String get surpriseMeError;
+
+  /// No description provided for @becauseYouLike.
+  ///
+  /// In en, this message translates to:
+  /// **'Because you like {theme}'**
+  String becauseYouLike(String theme);
+
   /// No description provided for @nowPlayingOverline.
   ///
   /// In en, this message translates to:
